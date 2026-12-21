@@ -3,6 +3,7 @@
 import React, { useState, useEffect, createContext, useContext } from 'react';
 import Link from 'next/link';
 import { DesktopUpdateBanner } from '@/components/desktop/DesktopUpdateBanner';
+import { FirstAccessSecurityModal } from '@/components/desktop/FirstAccessSecurityModal';
 import { usePathname, useRouter } from 'next/navigation';
 import { 
   Boxes, 
@@ -897,8 +898,8 @@ export function AppLayout({ children, requiredPermission, requiredModule }: AppL
                   <span className="font-bold text-slate-100 text-xs block leading-tight truncate">
                     {organization?.nome_fantasia || organization?.razao_social || 'Distribuidora'}
                   </span>
-                  <span className="text-[10px] text-[#FF7A38] font-bold uppercase tracking-wider block mt-0.5">
-                    Plano {organization?.plan_id ? organization.plan_id.toUpperCase() : 'ATIVO'}
+                  <span className="text-[10px] text-emerald-400 font-semibold uppercase tracking-wider block mt-0.5">
+                    Instalação Local
                   </span>
                 </div>
                 {subscriptionStatus === 'TRIAL' && (
@@ -937,7 +938,7 @@ export function AppLayout({ children, requiredPermission, requiredModule }: AppL
                 <Building2 className="w-4 h-4 text-[#FF7A38]" />
                 <div className="absolute left-full ml-3 px-2.5 py-1.5 rounded-lg bg-slate-950 text-white text-xs font-semibold shadow-xl border border-slate-800 whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50">
                   <div className="font-bold">{organization?.nome_fantasia || organization?.razao_social || 'Distribuidora'}</div>
-                  <div className="text-[10px] text-orange-400">Plano {organization?.plan_id ? organization.plan_id.toUpperCase() : 'ATIVO'}</div>
+                  <div className="text-[10px] text-emerald-400">Instalação Local</div>
                 </div>
               </div>
             </div>
@@ -1284,9 +1285,10 @@ export function AppLayout({ children, requiredPermission, requiredModule }: AppL
 
           {/* Banner de Atualização Automática (Electron Desktop) */}
           <DesktopUpdateBanner />
+          <FirstAccessSecurityModal />
 
           {/* Topbar Universal Desktop — Limpa, Compacta e Sem Clutter */}
-          <header className="hidden lg:flex h-14 border-b border-slate-200 bg-white px-5 items-center justify-between sticky top-0 z-20">
+          <header className="hidden lg:flex h-12 border-b border-slate-200 bg-white px-4 items-center justify-between sticky top-0 z-20">
             <div className="flex items-center gap-3">
               {/* Botão de Toggle da Barra Lateral no Topbar */}
               <button
@@ -1317,15 +1319,7 @@ export function AppLayout({ children, requiredPermission, requiredModule }: AppL
               </div>
             </div>
 
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
-                <span className="font-mono text-slate-600">Doca 04</span>
-                <span className="text-slate-300">•</span>
-                <span className="font-mono text-slate-600">Turno A</span>
-              </div>
-
-              <div className="h-4 w-px bg-slate-200" />
-
+            <div className="flex items-center gap-3">
               <div className="flex items-center gap-3">
                 <div className="text-right">
                   <span className="text-xs font-bold text-slate-900 block leading-tight">
@@ -1377,7 +1371,7 @@ export function AppLayout({ children, requiredPermission, requiredModule }: AppL
             </div>
           </div>
 
-          <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+          <main className="flex-1 p-3 sm:p-4 max-w-[1440px] w-full mx-auto">
             {/* Banner de Contagem Regressiva do Período de Testes (Trial de 14 Dias) */}
             {subscriptionStatus === 'TRIAL' && trialInfo && (
               <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">

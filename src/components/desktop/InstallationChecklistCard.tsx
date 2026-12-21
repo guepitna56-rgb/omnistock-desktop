@@ -125,8 +125,24 @@ export function InstallationChecklistCard() {
   const handleCheckUpdates = async () => {
     const api = (window as any)?.omnistockDesktop;
     if (api?.checkForUpdates) {
-      await api.checkForUpdates();
-      setMessage({ type: 'success', text: 'Verificação de atualização enviada ao GitHub.' });
+      setMessage({ type: 'success', text: 'Consultando repositório no GitHub...' });
+      const res = await api.checkForUpdates();
+      if (res?.ok && res.hasUpdate) {
+        setMessage({
+          type: 'success',
+          text: `Nova versão v${res.latestVersion} disponível! Clique em "Baixar Atualização" no banner no topo da tela.`,
+        });
+      } else if (res?.ok && !res.hasUpdate) {
+        setMessage({
+          type: 'success',
+          text: `Você já está na versão mais recente (v${res.currentVersion}).`,
+        });
+      } else {
+        setMessage({
+          type: 'error',
+          text: 'Não foi possível consultar o GitHub agora (verifique sua conexão com a internet ou se já há uma Release publicada).',
+        });
+      }
     } else {
       setMessage({ type: 'error', text: 'Auto-atualização ativa apenas no aplicativo instalado (.exe).' });
     }

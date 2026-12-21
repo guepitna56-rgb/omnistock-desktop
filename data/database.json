@@ -26,8 +26,8 @@
         "financeiro",
         "relatorios"
       ],
-      "created_at": "2026-12-14T14:12:54.159Z",
-      "updated_at": "2026-12-14T14:12:54.159Z"
+      "created_at": "2026-12-21T12:15:59.219Z",
+      "updated_at": "2026-12-21T12:15:59.219Z"
     }
   ],
   "users": [
@@ -40,10 +40,10 @@
       "cargo": "Administrador",
       "perfil": "ADMIN",
       "status": "ATIVO",
-      "senha_hash": "scrypt$b7f6c23cb668d00b611db6557ce1cf1c$f59df22b09f9b36fa0ab0514c5712015422ce7a6d7fcd34d70c167a7802ecae03f7a59ea57f9107669fc03a5316415bf17658509be9e05ab8c3734c473fa7830",
+      "senha_hash": "scrypt$7389bf6f323f45b80e521a7862bdd57e$b475ac6943b64d1a53b69008b376a436ddcb4b5a7579d34eee33fc384f5f3f027a30ee194b921d60411c8e216b0eaf187feb95049d620a672a4b6a5161d3e2d5",
       "is_default_credentials": true,
-      "created_at": "2026-12-14T14:12:54.159Z",
-      "updated_at": "2026-12-14T14:12:54.159Z"
+      "created_at": "2026-12-21T12:15:59.219Z",
+      "updated_at": "2026-12-21T12:15:59.219Z"
     }
   ],
   "categories": [],

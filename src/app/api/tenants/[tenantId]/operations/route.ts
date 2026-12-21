@@ -11,9 +11,6 @@ export async function GET(
     const { org } = await assertTenantAccess(tenantId);
     const organization_id = org.id;
     
-    // Assegura dados iniciais se vazio
-    DistributorOperationsService.seedInitialDataIfEmpty(organization_id);
-
     const suppliers = DistributorOperationsService.getSuppliers(organization_id);
     const customers = DistributorOperationsService.getCustomers(organization_id);
     const products = DistributorOperationsService.getProducts(organization_id);

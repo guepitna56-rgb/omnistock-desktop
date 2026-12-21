@@ -95,13 +95,13 @@ export default function DashboardPage() {
 
   return (
     <AppLayout requiredPermission="DASHBOARD_VIEW">
-      <div className="space-y-6 pb-12">
+      <div className="space-y-3.5 pb-4">
         {/* Cabeçalho do Dashboard */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-slate-200">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2.5 border-b border-slate-200">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Painel Operacional da Distribuidora</h1>
-            <p className="text-xs text-slate-500 mt-1">
-              Indicadores em tempo real de saldo físico, pedidos comerciais, fluxo WMS e alertas de suprimento.
+            <h1 className="text-lg font-bold text-slate-900 tracking-tight">Painel Operacional</h1>
+            <p className="text-xs text-slate-500">
+              Indicadores em tempo real de saldo físico, pedidos, movimentações e alertas.
             </p>
           </div>
 
@@ -130,190 +130,168 @@ export default function DashboardPage() {
           </div>
         ) : data && (
           <>
-            {/* Bloco 1: KPIs Principais (Estoque, Rupturas e Comercial) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {/* Bloco 1: KPIs Principais (Compactos) */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
               <Link 
                 href="/estoque" 
-                className="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 hover:border-blue-400 shadow-xs transition group block"
+                className="bg-white p-3.5 rounded-xl border border-slate-200 hover:border-blue-400 shadow-xs transition group block"
                 title="Consultar Saldo e Produtos em Estoque"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-500 uppercase tracking-wider group-hover:text-blue-700 transition">Volume em Estoque</span>
-                  <div className="p-2 bg-blue-50 text-blue-600 rounded-lg group-hover:bg-blue-600 group-hover:text-white transition">
-                    <Boxes className="w-5 h-5" />
+                  <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider group-hover:text-blue-700 transition">Volume em Estoque</span>
+                  <div className="p-1.5 bg-blue-50 text-blue-600 rounded-lg group-hover:bg-blue-600 group-hover:text-white transition">
+                    <Boxes className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
+                <div className="text-2xl font-extrabold text-slate-900 mt-1">
                   {data.totalUnidadesEstoque.toLocaleString('pt-BR')}
                 </div>
-                <div className="flex items-center justify-between mt-1">
-                  <p className="text-xs text-slate-500">unidades físicas em armazém</p>
-                  <span className="text-xs font-semibold text-blue-600 group-hover:underline">Ver saldos →</span>
+                <div className="flex items-center justify-between mt-0.5">
+                  <p className="text-[11px] text-slate-500">unidades em armazém</p>
+                  <span className="text-[11px] font-semibold text-blue-600 group-hover:underline">Ver →</span>
                 </div>
               </Link>
 
-              <div className="bg-white p-4 sm:p-5 rounded-xl border border-amber-200 shadow-xs">
+              <div className="bg-white p-3.5 rounded-xl border border-amber-200 shadow-xs">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-amber-700 uppercase tracking-wider">Abaixo do Mínimo</span>
-                  <div className="p-2 bg-amber-50 text-amber-600 rounded-lg">
-                    <AlertTriangle className="w-5 h-5" />
+                  <span className="text-[11px] font-bold text-amber-700 uppercase tracking-wider">Abaixo do Mínimo</span>
+                  <div className="p-1.5 bg-amber-50 text-amber-600 rounded-lg">
+                    <AlertTriangle className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-amber-900 mt-2">
+                <div className="text-2xl font-extrabold text-amber-900 mt-1">
                   {data.produtosAbaixoMinimo}
                 </div>
-                <div className="flex items-center justify-between mt-1">
-                  <p className="text-xs text-amber-700">ponto de reposição</p>
-                  <Link href="/alertas" className="text-xs font-semibold text-amber-800 hover:underline">
-                    Ver alertas →
+                <div className="flex items-center justify-between mt-0.5">
+                  <p className="text-[11px] text-amber-700">ponto de reposição</p>
+                  <Link href="/alertas" className="text-[11px] font-semibold text-amber-800 hover:underline">
+                    Alertas →
                   </Link>
                 </div>
               </div>
 
-              <div className="bg-white p-4 sm:p-5 rounded-xl border border-rose-200 shadow-xs">
+              <div className="bg-white p-3.5 rounded-xl border border-rose-200 shadow-xs">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-rose-700 uppercase tracking-wider">Sem Estoque (Ruptura)</span>
-                  <div className="p-2 bg-rose-50 text-rose-600 rounded-lg">
-                    <XCircle className="w-5 h-5" />
+                  <span className="text-[11px] font-bold text-rose-700 uppercase tracking-wider">Sem Estoque</span>
+                  <div className="p-1.5 bg-rose-50 text-rose-600 rounded-lg">
+                    <XCircle className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-rose-900 mt-2">
+                <div className="text-2xl font-extrabold text-rose-900 mt-1">
                   {data.produtosSemEstoque}
                 </div>
-                <div className="flex items-center justify-between mt-1">
-                  <p className="text-xs text-rose-700">saldo zerado</p>
-                  <Link href="/alertas" className="text-xs font-semibold text-rose-800 hover:underline">
-                    Ver rupturas →
+                <div className="flex items-center justify-between mt-0.5">
+                  <p className="text-[11px] text-rose-700">saldo zerado</p>
+                  <Link href="/alertas" className="text-[11px] font-semibold text-rose-800 hover:underline">
+                    Rupturas →
                   </Link>
                 </div>
               </div>
 
-              <div className="bg-white p-4 sm:p-5 rounded-xl border border-emerald-200 shadow-xs">
+              <div className="bg-white p-3.5 rounded-xl border border-emerald-200 shadow-xs">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider">Pedidos Hoje</span>
-                  <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
-                    <ShoppingBag className="w-5 h-5" />
+                  <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider">Pedidos Hoje</span>
+                  <div className="p-1.5 bg-emerald-50 text-emerald-600 rounded-lg">
+                    <ShoppingBag className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-2">
+                <div className="text-2xl font-extrabold text-emerald-900 mt-1">
                   {data.pedidosHoje ?? 0}
                 </div>
-                <div className="flex items-center justify-between mt-1">
-                  <p className="text-xs text-emerald-700">
-                    {data.aguardandoSeparacao ? `${data.aguardandoSeparacao} no picking WMS` : 'sem fila de espera'}
+                <div className="flex items-center justify-between mt-0.5">
+                  <p className="text-[11px] text-emerald-700">
+                    {data.aguardandoSeparacao ? `${data.aguardandoSeparacao} em separação` : 'sem fila de espera'}
                   </p>
-                  <Link href="/vendas" className="text-xs font-semibold text-emerald-800 hover:underline">
-                    Ver pedidos →
+                  <Link href="/vendas" className="text-[11px] font-semibold text-emerald-800 hover:underline">
+                    Pedidos →
                   </Link>
                 </div>
               </div>
             </div>
 
-            {/* Bloco 2: Operação do Dia & Atividades em Andamento */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {/* Bloco 2: Operação do Dia (Compacto) */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
               <Link 
                 href="/estoque/historico?tipo=ENTRADA" 
-                className="bg-white p-4 rounded-xl border border-slate-200 hover:border-emerald-300 shadow-xs transition group block"
+                className="bg-white px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-emerald-300 shadow-xs transition group flex items-center justify-between"
                 title="Ver Histórico de Entradas de Hoje"
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-slate-500 group-hover:text-emerald-700 transition">Entradas Hoje</span>
-                  <ArrowDownCircle className="w-4 h-4 text-emerald-600 group-hover:scale-110 transition-transform" />
+                <div>
+                  <span className="text-[11px] font-medium text-slate-500 group-hover:text-emerald-700 transition">Entradas Hoje</span>
+                  <div className="text-xl font-bold text-slate-900">{data.entradasHoje}</div>
                 </div>
-                <div className="text-2xl font-bold text-slate-900 mt-1">{data.entradasHoje}</div>
-                <p className="text-[11px] text-slate-400 mt-0.5 group-hover:text-emerald-700 transition">movimentações de entrada →</p>
+                <ArrowDownCircle className="w-4 h-4 text-emerald-600" />
               </Link>
 
               <Link 
                 href="/estoque/historico?tipo=SAIDA" 
-                className="bg-white p-4 rounded-xl border border-slate-200 hover:border-rose-300 shadow-xs transition group block"
+                className="bg-white px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-rose-300 shadow-xs transition group flex items-center justify-between"
                 title="Ver Histórico de Saídas de Hoje"
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-slate-500 group-hover:text-rose-700 transition">Saídas Hoje</span>
-                  <ArrowUpCircle className="w-4 h-4 text-rose-600 group-hover:scale-110 transition-transform" />
+                <div>
+                  <span className="text-[11px] font-medium text-slate-500 group-hover:text-rose-700 transition">Saídas Hoje</span>
+                  <div className="text-xl font-bold text-slate-900">{data.saidasHoje}</div>
                 </div>
-                <div className="text-2xl font-bold text-slate-900 mt-1">{data.saidasHoje}</div>
-                <p className="text-[11px] text-slate-400 mt-0.5 group-hover:text-rose-700 transition">movimentações de saída →</p>
+                <ArrowUpCircle className="w-4 h-4 text-rose-600" />
               </Link>
 
               <Link 
                 href="/estoque/transferencias" 
-                className="bg-white p-4 rounded-xl border border-slate-200 hover:border-blue-300 shadow-xs transition group block"
+                className="bg-white px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-blue-300 shadow-xs transition group flex items-center justify-between"
                 title="Ver Transferências em Andamento"
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-slate-500 group-hover:text-blue-700 transition">Transferências Ativas</span>
-                  <ArrowLeftRight className="w-4 h-4 text-blue-600 group-hover:scale-110 transition-transform" />
+                <div>
+                  <span className="text-[11px] font-medium text-slate-500 group-hover:text-blue-700 transition">Transferências</span>
+                  <div className="text-xl font-bold text-slate-900">{data.transferenciasEmAndamento}</div>
                 </div>
-                <div className="text-2xl font-bold text-slate-900 mt-1">{data.transferenciasEmAndamento}</div>
-                <p className="text-[11px] text-slate-400 mt-0.5 group-hover:text-blue-700 transition">cargas em trânsito →</p>
+                <ArrowLeftRight className="w-4 h-4 text-blue-600" />
               </Link>
 
               <Link 
                 href="/inventario" 
-                className="bg-white p-4 rounded-xl border border-slate-200 hover:border-purple-300 shadow-xs transition group block"
+                className="bg-white px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-purple-300 shadow-xs transition group flex items-center justify-between"
                 title="Ver Sessões de Inventário Físico"
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-slate-500 group-hover:text-purple-700 transition">Inventários Ativos</span>
-                  <ClipboardCheck className="w-4 h-4 text-purple-600 group-hover:scale-110 transition-transform" />
+                <div>
+                  <span className="text-[11px] font-medium text-slate-500 group-hover:text-purple-700 transition">Inventários Ativos</span>
+                  <div className="text-xl font-bold text-slate-900">{data.inventariosEmAndamento}</div>
                 </div>
-                <div className="text-2xl font-bold text-slate-900 mt-1">{data.inventariosEmAndamento}</div>
-                <p className="text-[11px] text-slate-400 mt-0.5 group-hover:text-purple-700 transition">sessões em contagem/análise →</p>
+                <ClipboardCheck className="w-4 h-4 text-purple-600" />
               </Link>
             </div>
 
-            {/* Banner Executivo: Criação de Contas & Acessos às Dashboards */}
-            <div className="rounded-2xl border border-slate-800 bg-[#0B1B2D] p-5 sm:p-6 text-white shadow-md relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-96 h-40 bg-gradient-to-l from-[#FF5F15]/15 via-transparent to-transparent pointer-events-none" />
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
-                <div className="space-y-2 max-w-2xl">
-                  <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-orange-500/20 text-[#FF7A38] border border-orange-500/30">
-                      Administração de Acessos
-                    </span>
-                    <span className="text-xs text-slate-400">
-                      {data.usersCount} colaboradores cadastrados
-                    </span>
-                  </div>
-                  <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
-                    Crie as contas da sua equipe para liberar as Dashboards Especializadas
-                  </h2>
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    Cada colaborador acessa seu próprio painel com permissões exclusivas: <strong>Financeiro</strong>, <strong>Vendas & Comercial</strong>, <strong>Operação de Estoque/WMS</strong>, <strong>Expedição & Frotas</strong> ou <strong>Suprimentos</strong>.
-                  </p>
-                </div>
-
-                <div className="shrink-0 flex items-center gap-3">
-                  <Link
-                    href="/usuarios"
-                    className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#FF5F15] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white font-bold text-xs shadow-lg shadow-orange-500/20 transition active:scale-[0.98] flex items-center gap-2 cursor-pointer"
-                  >
-                    <Users className="w-4 h-4" />
-                    <span>Gerenciar Acessos & Criar Usuários</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
+            {/* Banner Compacto: Gerenciar Equipe */}
+            <div className="rounded-xl border border-slate-800 bg-[#0B1B2D] px-4 py-3 text-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-orange-500/20 text-[#FF7A38] border border-orange-500/30 shrink-0">
+                  Equipe
+                </span>
+                <p className="text-xs text-slate-300">
+                  <strong className="text-white">{data.usersCount} {data.usersCount === 1 ? 'usuário' : 'usuários'}</strong> — Crie contas para Financeiro, Vendas, Estoque e Expedição.
+                </p>
               </div>
+              <Link
+                href="/usuarios"
+                className="px-3 py-1.5 rounded-lg bg-[#FF5F15] hover:bg-[#EA580C] text-white font-bold text-xs transition inline-flex items-center gap-1.5 shrink-0"
+              >
+                <Users className="w-3.5 h-3.5" />
+                <span>Gerenciar Usuários</span>
+              </Link>
             </div>
 
-            {/* Bloco 3: Hub de Funcionalidades Operacionais da Distribuidora */}
-            <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-6 space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            {/* Bloco 3: Módulos Operacionais (Compactos) */}
+            <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-4 space-y-3">
+              <div className="flex items-center justify-between pb-2 border-b border-slate-100">
                 <div className="flex items-center gap-2">
-                  <Layers className="w-5 h-5 text-[#FF5F15]" />
-                  <div>
-                    <h2 className="font-bold text-slate-900 text-sm">Módulos & Funcionalidades Operacionais</h2>
-                    <p className="text-[11px] text-slate-400">Acesso rápido aos fluxos de armazém, comercial, logística e suprimentos</p>
-                  </div>
+                  <Layers className="w-4 h-4 text-[#FF5F15]" />
+                  <h2 className="font-bold text-slate-900 text-sm">Módulos Operacionais</h2>
                 </div>
-                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-orange-50 text-[#EA580C] border border-orange-200">
-                  Sistema Integrado
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                  {data.categoriesCount} categorias • {data.productsCount} produtos
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {/* Funcionalidade 1: WMS */}
                 <div className="p-4 rounded-xl border border-slate-200 hover:border-blue-300 hover:shadow-xs transition bg-slate-50/50 flex flex-col justify-between">
                   <div>
@@ -515,9 +493,9 @@ export default function DashboardPage() {
             </div>
 
             {/* Bloco 4: Histórico de Movimentações e Ações Rápidas */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
               {/* Coluna 1 e 2: Últimas Movimentações */}
-              <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200 shadow-xs p-6 space-y-4">
+              <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200 shadow-xs p-4 space-y-3">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                   <div className="flex items-center gap-2">
                     <History className="w-5 h-5 text-blue-600" />
@@ -567,12 +545,12 @@ export default function DashboardPage() {
               </div>
 
               {/* Coluna 3: Ações Rápidas de Armazém */}
-              <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-6 space-y-4">
-                <h3 className="font-bold text-slate-900 text-sm pb-3 border-b border-slate-100">
+              <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-4 space-y-2.5">
+                <h3 className="font-bold text-slate-900 text-sm pb-2 border-b border-slate-100">
                   Operações Rápidas
                 </h3>
 
-                <div className="space-y-2.5">
+                <div className="space-y-1.5">
                   <Link
                     href="/estoque/entrada"
                     className="p-3 rounded-lg border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/50 flex items-center justify-between transition-colors group"

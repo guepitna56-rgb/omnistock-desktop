@@ -75,19 +75,19 @@ export default function CockpitPillarsPage() {
 
   return (
     <AppLayout>
-      <div className="space-y-6 pb-12">
+      <div className="space-y-4 pb-6">
         {/* CABEÇALHO DO PAINEL DE ACURACIDADE */}
-        <div className="p-6 rounded-2xl bg-white border border-slate-200 relative overflow-hidden shadow-xs">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="p-4 rounded-xl bg-white border border-slate-200 relative overflow-hidden shadow-xs">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
-              <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-bold text-[11px] uppercase tracking-wider border border-slate-200 inline-flex items-center gap-1.5 mb-2">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> Auditoria & Conformidade
+              <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-bold text-[10px] uppercase tracking-wider border border-slate-200 inline-flex items-center gap-1 mb-1">
+                <ShieldCheck className="w-3 h-3 text-emerald-600" /> Auditoria & Conformidade
               </span>
-              <h1 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight leading-tight">
-                Indicadores de Acuracidade & Auditoria de Estoque
+              <h1 className="text-lg font-bold text-slate-900 tracking-tight leading-tight">
+                Acuracidade & Auditoria de Estoque
               </h1>
-              <p className="text-slate-600 text-xs md:text-sm mt-1.5">
-                Visão consolidada da operação: saldo por armazém, inventário sem papel, auditoria de movimentações e prevenção de rupturas.
+              <p className="text-slate-500 text-xs mt-0.5">
+                Saldo por armazém, contagens físicas, histórico de movimentações e alertas reais.
               </p>
             </div>
 
@@ -159,7 +159,7 @@ export default function CockpitPillarsPage() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
             {cockpit?.pilares.map((pilar) => {
               const Icon = getPillarIcon(pilar.icone_tipo);
               const isExcelente = pilar.status === 'EXCELENTE';
@@ -168,14 +168,14 @@ export default function CockpitPillarsPage() {
                 <Link
                   key={pilar.id}
                   href={pilar.href}
-                  className="bg-white rounded-xl border border-slate-200 hover:border-blue-300 p-4 transition shadow-xs flex flex-col justify-between group hover:-translate-y-0.5"
+                  className="bg-white rounded-xl border border-slate-200 hover:border-blue-300 p-3 transition shadow-xs flex flex-col justify-between group"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-2.5">
-                      <div className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-orange-600 group-hover:text-orange-700">
-                        <Icon className="w-4 h-4" />
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <div className="w-7 h-7 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-orange-600">
+                        <Icon className="w-3.5 h-3.5" />
                       </div>
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-black ${
+                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                         isExcelente 
                           ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' 
                           : 'bg-amber-50 text-amber-700 border border-amber-200'
@@ -184,24 +184,20 @@ export default function CockpitPillarsPage() {
                       </span>
                     </div>
 
-                    <h3 className="font-black text-sm text-slate-900 group-hover:text-blue-600 transition">
+                    <h3 className="font-bold text-xs text-slate-900 group-hover:text-blue-600 transition">
                       {pilar.numero}. {pilar.titulo}
                     </h3>
-                    <span className="text-[11px] text-slate-500 font-medium block mt-0.5">
+                    <span className="text-[11px] text-slate-500 block mt-0.5">
                       {pilar.subtitulo}
                     </span>
-
-                    <p className="text-[11px] text-slate-500 mt-2 line-clamp-2">
-                      {pilar.descricao}
-                    </p>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <span className="text-slate-500 font-mono text-[10px]">
+                  <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <span className="text-slate-500 font-mono text-[10px] truncate">
                       {pilar.metrica_chave}
                     </span>
-                    <span className="text-orange-600 font-bold flex items-center gap-1 text-[11px] group-hover:translate-x-0.5 transition">
-                      Acessar <ArrowRight className="w-3 h-3" />
+                    <span className="text-orange-600 font-bold flex items-center gap-0.5 text-[10px] shrink-0 ml-1">
+                      Abrir <ArrowRight className="w-3 h-3" />
                     </span>
                   </div>
                 </Link>
@@ -211,30 +207,36 @@ export default function CockpitPillarsPage() {
         </div>
 
         {/* FEED DO LIVRO-RAZÃO: AUDITORIA E RASTREABILIDADE */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 border-b border-slate-100 pb-4">
+        <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 border-b border-slate-100 pb-2.5">
             <div>
-              <span className="text-slate-500 text-xs font-bold uppercase tracking-wider block">
-                Auditoria & Histórico Imutável
-              </span>
-              <h3 className="text-base font-extrabold text-slate-900 mt-0.5 flex items-center gap-2">
-                <Lock className="w-4 h-4 text-emerald-600" />
-                Livro-Razão de Movimentações: Histórico Completo de Auditoria
+              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                <Lock className="w-3.5 h-3.5 text-emerald-600" />
+                Livro-Razão de Movimentações
               </h3>
-              <p className="text-xs text-slate-500 mt-1">
-                Nenhum saldo é alterado sem emitir um evento com Produto, Quantidade, Usuário, Origem/Destino, Motivo e Hash de integridade.
+              <p className="text-[11px] text-slate-500">
+                Cada alteração de saldo registra produto, quantidade, operador, motivo e hash de auditoria.
               </p>
             </div>
 
             <Link
               href="/estoque/rastreabilidade"
-              className="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-medium flex items-center gap-1.5 transition shrink-0 shadow-xs"
+              className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-medium flex items-center gap-1 transition shrink-0"
             >
-              Ver Todas as Movimentações <ArrowRight className="w-3.5 h-3.5" />
+              Ver Todas <ArrowRight className="w-3 h-3" />
             </Link>
           </div>
 
-          <div className="space-y-2.5">
+          {ledgerEvents.length === 0 ? (
+            <div className="p-6 text-center rounded-xl bg-slate-50 border border-dashed border-slate-200">
+              <History className="w-5 h-5 text-slate-400 mx-auto mb-1.5" />
+              <p className="text-xs font-semibold text-slate-700">Nenhum evento de movimentação registrado ainda.</p>
+              <p className="text-[11px] text-slate-500 mt-0.5">
+                Os registros aparecerão aqui automaticamente conforme entradas, saídas ou ajustes forem lançados.
+              </p>
+            </div>
+          ) : (
+          <div className="space-y-2">
             {ledgerEvents.map((evt) => {
               const isEntrada = evt.sinal === '+';
               const isNeutro = evt.sinal === 'NEUTRO';
@@ -303,6 +305,7 @@ export default function CockpitPillarsPage() {
               );
             })}
           </div>
+          )}
         </div>
 
         {/* MODAL DE OPERAÇÃO RÁPIDA (PONTO 9) */}

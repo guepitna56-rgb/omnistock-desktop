@@ -11,9 +11,6 @@ export async function GET(req: NextRequest) {
 
     assertPermission('STOCK_VIEW', auth.user);
 
-    // Garante que o cenário da Dor 4 (Parafuso 8mm - João, Carlos, Marcos) esteja semeado
-    Database.seedDor4DemoScenario(auth.org.id);
-
     const { searchParams } = new URL(req.url);
     const search = searchParams.get('search') || undefined;
     const userId = searchParams.get('userId') || undefined;

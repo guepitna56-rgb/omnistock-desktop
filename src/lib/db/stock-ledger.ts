@@ -251,7 +251,6 @@ export class StockLedgerService {
     }
   ): { events: StockLedgerEvent[]; total: number } {
     const db = this.getDb();
-    this.seedDor8DemoLedgerIfEmpty(orgId);
 
     let events = (db.stock_ledger_events || []).filter(e => e.organization_id === orgId);
 
@@ -296,17 +295,40 @@ export class StockLedgerService {
   static getSystemPillarsCockpit(orgId: string): SystemPillarsCockpit {
     const db = this.getDb();
 
-    // 1. Pilares consolidados dos motores existentes:
+    const products = (db.products || []).filter(p => p.organization_id === orgId && p.status === 'ATIVO');
+    const balances = (db.stock_balances || []).filter(b => b.organization_id === orgId);
+    const movements = (db.stock_movements || []).filter(m => m.organization_id === orgId);
+    const ledgerEvents = (db.stock_ledger_events || []).filter(e => e.organization_id === orgId);
+    const inventories = (db.inventory_sessions || []).filter(i => i.organization_id === orgId);
+    const warehouses = (db.warehouses || []).filter(w => w.organization_id === orgId && w.status === 'ATIVO');
+    const locations = (db.warehouse_locations || []).filter(l => l.organization_id === orgId && l.status === 'ATIVO');
+    const activeKeys = (db.integration_api_keys || []).filter(k => k.organization_id === orgId && k.ativo);
+    const openAlerts = (db.stock_alerts || []).filter(a => a.organization_id === orgId);
+
+    // Calcula ruptura e saldo zerado reais
+    const balanceByProduct = new Map<string, number>();
+    for (const b of balances) {
+      balanceByProduct.set(b.product_id, (balanceByProduct.get(b.product_id) || 0) + (b.quantity || 0));
+    }
+    const zeroStockProducts = products.filter(p => (balanceByProduct.get(p.id) || 0) <= 0);
+    const belowMinProducts = products.filter(p => {
+      const qty = balanceByProduct.get(p.id) || 0;
+      return qty > 0 && p.estoque_minimo > 0 && qty <= p.estoque_minimo;
+    });
+
+    const totalUnidades = balances.reduce((acc, b) => acc + (b.quantity || 0), 0);
+    const totalConferidos = inventories.filter(i => i.status === 'APROVADO' || i.status === 'EM_ANALISE').length;
+
     const pilares: SystemPillarItem[] = [
       {
         id: 1,
         numero: 1,
         titulo: 'Estoque Confiável',
         subtitulo: 'Saldo físico × sistema',
-        descricao: 'Conciliação em tempo real entre inventário contado e saldo sistêmico, eliminando furos.',
-        status: 'EXCELENTE',
-        status_label: '96.2% de Precisão',
-        metrica_chave: '2.311 itens conferidos',
+        descricao: 'Conciliação entre inventário contado e saldo do sistema.',
+        status: products.length === 0 ? 'EXCELENTE' : belowMinProducts.length === 0 && zeroStockProducts.length === 0 ? 'EXCELENTE' : 'ATENCAO',
+        status_label: products.length === 0 ? 'Sem registros' : `${products.length} SKUs ativos`,
+        metrica_chave: `${totalUnidades.toLocaleString('pt-BR')} un em saldo`,
         href: '/estoque/confiabilidade',
         icone_tipo: 'ShieldCheck'
       },
@@ -315,10 +337,10 @@ export class StockLedgerService {
         numero: 2,
         titulo: 'Rastreabilidade Total',
         subtitulo: 'Quem fez cada movimentação',
-        descricao: 'Extrato cronológico com identificação do operador (João, Carlos, Marcos) por data e hora.',
+        descricao: 'Registro cronológico com operador, data, hora e motivo.',
         status: 'EXCELENTE',
-        status_label: '100% Auditável',
-        metrica_chave: 'Zero movimentação invisível',
+        status_label: movements.length > 0 ? `${movements.length} movimentos` : 'Aguardando uso',
+        metrica_chave: `${ledgerEvents.length} eventos no livro-razão`,
         href: '/estoque/rastreabilidade',
         icone_tipo: 'History'
       },
@@ -327,10 +349,10 @@ export class StockLedgerService {
         numero: 3,
         titulo: 'Inventário Periódico',
         subtitulo: 'Contagem & Auditoria Cíclica',
-        descricao: 'Gestão de contagens físicas por armazém, conciliação e histórico auditável de divergências.',
+        descricao: 'Contagens físicas por armazém e histórico de ajustes.',
         status: 'EXCELENTE',
-        status_label: 'Auditoria Ativa',
-        metrica_chave: 'Ajuste auditado com rastreabilidade',
+        status_label: inventories.length > 0 ? `${totalConferidos} concluídos` : 'Nenhuma contagem',
+        metrica_chave: `${inventories.length} sessões registradas`,
         href: '/inventario',
         icone_tipo: 'ClipboardCheck'
       },
@@ -338,11 +360,11 @@ export class StockLedgerService {
         id: 4,
         numero: 4,
         titulo: 'Reposição Inteligente',
-        subtitulo: '"Vai faltar em X dias"',
-        descricao: 'Previsão de ruptura com base no giro real e lead time do fornecedor.',
-        status: 'ATENCAO',
-        status_label: '1 Ruptura Iminente',
-        metrica_chave: 'Fita 45mm acaba em 6 dias',
+        subtitulo: 'Previsão de ruptura',
+        descricao: 'Acompanhamento de giro e estoque mínimo para compras.',
+        status: belowMinProducts.length > 0 || zeroStockProducts.length > 0 ? 'ATENCAO' : 'EXCELENTE',
+        status_label: zeroStockProducts.length > 0 ? `${zeroStockProducts.length} sem saldo` : belowMinProducts.length > 0 ? `${belowMinProducts.length} abaixo mín.` : 'Em dia',
+        metrica_chave: `${belowMinProducts.length + zeroStockProducts.length} itens em alerta`,
         href: '/compras/previsao',
         icone_tipo: 'TrendingDown'
       },
@@ -350,11 +372,11 @@ export class StockLedgerService {
         id: 5,
         numero: 5,
         titulo: 'Capital Parado',
-        subtitulo: '"Você tem R$ X parado"',
-        descricao: 'Diagnóstico de capital imobilizado por faixa de giro (+90 dias sem saída).',
-        status: 'ATENCAO',
-        status_label: 'R$ 24.000 retido',
-        metrica_chave: '15.4% do estoque sem giro',
+        subtitulo: 'Giro & itens sem saída',
+        descricao: 'Diagnóstico de produtos sem movimentação recente.',
+        status: 'EXCELENTE',
+        status_label: products.length === 0 ? 'Sem dados' : `${products.length} avaliados`,
+        metrica_chave: products.length === 0 ? 'Cadastre produtos para analisar' : `${movements.length} movimentações`,
         href: '/estoque/parados',
         icone_tipo: 'Clock'
       },
@@ -362,11 +384,11 @@ export class StockLedgerService {
         id: 6,
         numero: 6,
         titulo: 'Multiestoque',
-        subtitulo: 'Depósito → Filial → Veículo → Separação',
-        descricao: 'Rastreamento exato de onde cada unidade física está armazenada no armazém e frota.',
+        subtitulo: 'Depósito → Rua → Prateleira',
+        descricao: 'Mapeamento exato de onde cada produto está armazenado.',
         status: 'EXCELENTE',
-        status_label: '4 Locais Rastreados',
-        metrica_chave: 'Produto X mapeado em 430 un',
+        status_label: `${warehouses.length} depósitos`,
+        metrica_chave: `${locations.length} prateleiras/locais`,
         href: '/estoque/localizacao',
         icone_tipo: 'MapPin'
       },
@@ -374,11 +396,11 @@ export class StockLedgerService {
         id: 7,
         numero: 7,
         titulo: 'Canais & Integrações',
-        subtitulo: 'Tudo sincronizado em tempo real',
-        descricao: 'Monitor de saúde de Loja Física, E-commerce, Mercado Livre e Shopee sem divergência.',
-        status: 'ATENCAO',
-        status_label: '4 de 5 Conectados',
-        metrica_chave: 'Shopee com 3 pendências',
+        subtitulo: 'Chaves de API e conexões',
+        descricao: 'Monitoramento de integrações externas configuradas.',
+        status: 'EXCELENTE',
+        status_label: `${activeKeys.length} conectadas`,
+        metrica_chave: activeKeys.length === 0 ? 'Nenhuma integração ativa' : `${activeKeys.length} chaves ativas`,
         href: '/integracoes/saude',
         icone_tipo: 'Globe'
       },
@@ -386,15 +408,33 @@ export class StockLedgerService {
         id: 8,
         numero: 8,
         titulo: 'Central de Alertas',
-        subtitulo: 'Falta, excesso, validade e divergência',
-        descricao: 'Notificações antecipadas para evitar cancelamentos de vendas e compras desnecessárias.',
-        status: 'EXCELENTE',
-        status_label: 'Monitor Ativo',
-        metrica_chave: '5 alertas priorizados',
-        href: '/cockpit',
+        subtitulo: 'Falta, excesso e validade',
+        descricao: 'Alertas reais gerados pelas movimentações do estoque.',
+        status: openAlerts.length > 0 ? 'ATENCAO' : 'EXCELENTE',
+        status_label: openAlerts.length > 0 ? `${openAlerts.length} pendentes` : 'Nenhum alerta',
+        metrica_chave: `${openAlerts.length} alertas abertos`,
+        href: '/alertas',
         icone_tipo: 'Bell'
       }
     ];
+
+    const alertasAtivos: SystemPillarsCockpit['alertas_ativos'] = [];
+    for (const p of zeroStockProducts.slice(0, 3)) {
+      alertasAtivos.push({
+        tipo: 'FALTA',
+        mensagem: `Produto "${p.nome}" está com estoque zerado.`,
+        urgencia: 'ALTA',
+        href: '/alertas'
+      });
+    }
+    for (const p of belowMinProducts.slice(0, 3)) {
+      alertasAtivos.push({
+        tipo: 'FALTA',
+        mensagem: `Produto "${p.nome}" está abaixo do estoque mínimo (${balanceByProduct.get(p.id) || 0} un).`,
+        urgencia: 'MEDIA',
+        href: '/compras/previsao'
+      });
+    }
 
     const verdes = pilares.filter(p => p.status === 'EXCELENTE').length;
     const atencao = pilares.filter(p => p.status === 'ATENCAO').length;
@@ -406,32 +446,7 @@ export class StockLedgerService {
       total_pilares_verdes: verdes,
       total_pilares_atencao: atencao,
       pilares,
-      alertas_ativos: [
-        {
-          tipo: 'FALTA',
-          mensagem: 'Você provavelmente ficará sem Fita Adesiva 45x100m em 6 dias.',
-          urgencia: 'ALTA',
-          href: '/compras/previsao'
-        },
-        {
-          tipo: 'PARADO',
-          mensagem: 'R$ 24.000,00 imobilizados em Válvulas Industriais sem venda há mais de 90 dias.',
-          urgencia: 'MEDIA',
-          href: '/estoque/parados'
-        },
-        {
-          tipo: 'DIVERGENCIA',
-          mensagem: 'Divergência detectada no Parafuso 8mm: Sistema tem 10, Mercado Livre mostra 7.',
-          urgencia: 'ALTA',
-          href: '/integracoes/saude'
-        },
-        {
-          tipo: 'VALIDADE',
-          mensagem: 'Lote de Cerveja Artesanal vence em 38 dias no Depósito Central.',
-          urgencia: 'MEDIA',
-          href: '/estoque/lotes'
-        }
-      ]
+      alertas_ativos: alertasAtivos
     };
   }
 

@@ -181,13 +181,6 @@ export default function LoginPage() {
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Voltar ao Início</span>
           </Link>
-          <Link
-            href="/demo"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/60 hover:bg-slate-800 border border-slate-800 text-xs text-slate-400 hover:text-slate-200 transition"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-            <span>Test-Drive Demo</span>
-          </Link>
         </div>
 
         <div className="flex items-center gap-2">

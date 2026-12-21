@@ -116,6 +116,7 @@ function setupAutoUpdater() {
 
   autoUpdater.autoDownload = false;
   autoUpdater.autoInstallOnAppQuit = true;
+  autoUpdater.allowPrerelease = false;
   autoUpdater.setFeedURL({
     provider: 'github',
     owner: GITHUB_OWNER,
@@ -150,9 +151,15 @@ function setupAutoUpdater() {
     sendUpdateStatus({ status: 'offline-or-error' });
   });
 
+  // Verifica 4 segundos após abrir o app
   setTimeout(() => {
     autoUpdater.checkForUpdates().catch(() => {});
   }, 4000);
+
+  // E verifica novamente a cada 30 minutos caso o app fique aberto
+  setInterval(() => {
+    autoUpdater.checkForUpdates().catch(() => {});
+  }, 30 * 60 * 1000);
 }
 
 function registerIpcHandlers() {
@@ -180,10 +187,12 @@ function registerIpcHandlers() {
   ipcMain.handle('omnistock:check-updates', async () => {
     if (!app.isPackaged) return { ok: false, reason: 'dev' };
     try {
-      await autoUpdater.checkForUpdates();
-      return { ok: true };
+      const result = await autoUpdater.checkForUpdates();
+      const latestVersion = result?.updateInfo?.version || app.getVersion();
+      const hasUpdate = latestVersion !== app.getVersion();
+      return { ok: true, hasUpdate, currentVersion: app.getVersion(), latestVersion };
     } catch {
-      return { ok: false };
+      return { ok: false, reason: 'offline-or-error' };
     }
   });
 

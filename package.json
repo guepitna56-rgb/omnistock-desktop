@@ -68,7 +68,8 @@
       {
         "provider": "github",
         "owner": "guepitna56-rgb",
-        "repo": "omnistock-desktop"
+        "repo": "omnistock-desktop",
+        "releaseType": "release"
       }
     ],
     "nsis": {

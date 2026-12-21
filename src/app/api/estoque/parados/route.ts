@@ -11,9 +11,6 @@ export async function GET(req: NextRequest) {
 
     assertPermission('STOCK_VIEW', auth.user);
 
-    // Garante que o cenário de capital parado esteja semeado
-    Database.seedDor6DemoScenario(auth.org.id);
-
     const { searchParams } = new URL(req.url);
     const search = searchParams.get('search') || undefined;
     const velocidade = (searchParams.get('velocidade') as any) || undefined;

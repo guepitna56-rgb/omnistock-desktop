@@ -11,11 +11,6 @@ export async function GET(req: NextRequest) {
 
     assertPermission('STOCK_VIEW', auth.user);
 
-    // Garante as sementes demonstrativas dos pilares
-    Database.seedDor4DemoScenario(auth.org.id);
-    Database.seedDor5DemoScenario(auth.org.id);
-    Database.seedDor6DemoScenario(auth.org.id);
-
     const data = Database.getSystemPillarsCockpit(auth.org.id);
 
     return NextResponse.json(data);

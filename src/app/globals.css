@@ -44,6 +44,13 @@ body {
   font-family: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
+/* Densidade compacta otimizada para telas de Desktop/Notebook */
+@media (min-width: 1024px) {
+  html {
+    font-size: 13.5px;
+  }
+}
+
 /* Custom scrollbar para sidebar e containers */
 .custom-scrollbar {
   scrollbar-width: thin;

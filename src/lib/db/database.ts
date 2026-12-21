@@ -279,7 +279,7 @@ function ensureDataDirectory() {
       sales_commission_rules: [],
       sales_commissions: [],
       product_cost_history: [],
-      saas_plans: SaaSService.getDefaultPlans(),
+      saas_plans: [],
       saas_quotes: [],
       saas_broadcasts: [],
     };
@@ -290,15 +290,8 @@ function ensureDataDirectory() {
 
 let isEnsuringSuperAdmin = false;
 function ensureSuperAdminOnce() {
-  if (isEnsuringSuperAdmin) return;
-  isEnsuringSuperAdmin = true;
-  try {
-    SaaSService.ensureSuperAdmin();
-  } catch (err) {
-    console.error('Erro ao garantir Super Admin:', err);
-  } finally {
-    isEnsuringSuperAdmin = false;
-  }
+  // Desktop offline mode: nunca cria usuários/organizações SaaS ou demo
+  return;
 }
 
 function loadDatabase(): DatabaseSchema {
@@ -335,34 +328,21 @@ function loadDatabase(): DatabaseSchema {
     if (!inMemoryData.sales_commission_rules) inMemoryData.sales_commission_rules = [];
     if (!inMemoryData.sales_commissions) inMemoryData.sales_commissions = [];
     if (!inMemoryData.product_cost_history) inMemoryData.product_cost_history = [];
-    if (!inMemoryData.saas_plans || inMemoryData.saas_plans.length === 0) inMemoryData.saas_plans = SaaSService.getDefaultPlans();
+    if (!inMemoryData.saas_plans) inMemoryData.saas_plans = [];
     if (!inMemoryData.saas_quotes) inMemoryData.saas_quotes = [];
     if (!inMemoryData.saas_broadcasts) inMemoryData.saas_broadcasts = [];
     if (!inMemoryData.damage_records) inMemoryData.damage_records = [];
     if (!inMemoryData.stock_batches) inMemoryData.stock_batches = [];
     if (!inMemoryData.integration_api_keys) inMemoryData.integration_api_keys = [];
     if (!inMemoryData.stock_ledger_events) inMemoryData.stock_ledger_events = [];
-    ensureSuperAdminOnce();
     return inMemoryData;
   }
 
   let raw: string | null = null;
   try {
-    const hasDbFile = fs.existsSync(DB_FILE);
-    const hasFallback = fs.existsSync(FALLBACK_DB_FILE);
-
-    if (hasFallback && hasDbFile) {
-      const dbStat = fs.statSync(DB_FILE);
-      const fbStat = fs.statSync(FALLBACK_DB_FILE);
-      if (fbStat.mtimeMs >= dbStat.mtimeMs) {
-        raw = fs.readFileSync(FALLBACK_DB_FILE, 'utf-8');
-      } else {
-        raw = fs.readFileSync(DB_FILE, 'utf-8');
-      }
-    } else if (hasFallback) {
-      raw = fs.readFileSync(FALLBACK_DB_FILE, 'utf-8');
-    } else if (hasDbFile) {
-      raw = fs.readFileSync(DB_FILE, 'utf-8');
+    // Desktop offline mode: lê exclusivamente o arquivo local isolado (nunca mescla %TEMP%)
+    if (fs.existsSync(/*turbopackIgnore: true*/ DB_FILE)) {
+      raw = fs.readFileSync(/*turbopackIgnore: true*/ DB_FILE, 'utf-8');
     }
   } catch (err) {
     console.warn('Aviso ao carregar arquivo de banco de dados:', err);
@@ -370,34 +350,6 @@ function loadDatabase(): DatabaseSchema {
 
   try {
     const parsed = raw ? JSON.parse(raw) : {};
-
-    // Se carregou do fallback e existe DB_FILE empacotado, mescla organizações/usuários padrão ausentes
-    if (raw && fs.existsSync(DB_FILE)) {
-      try {
-        const dbRaw = fs.readFileSync(DB_FILE, 'utf-8');
-        if (dbRaw && dbRaw !== raw) {
-          const bundleParsed = JSON.parse(dbRaw);
-          if (Array.isArray(bundleParsed.organizations)) {
-            parsed.organizations = parsed.organizations || [];
-            for (const bo of bundleParsed.organizations) {
-              if (!parsed.organizations.some((o: Organization) => o.id === bo.id)) {
-                parsed.organizations.push(bo);
-              }
-            }
-          }
-          if (Array.isArray(bundleParsed.users)) {
-            parsed.users = parsed.users || [];
-            for (const bu of bundleParsed.users) {
-              if (!parsed.users.some((u: User) => u.id === bu.id)) {
-                parsed.users.push(bu);
-              }
-            }
-          }
-        }
-      } catch {
-        // segue silencioso
-      }
-    }
 
     inMemoryData = {
       organizations: parsed.organizations || [],
@@ -458,7 +410,7 @@ function loadDatabase(): DatabaseSchema {
       sales_commission_rules: parsed.sales_commission_rules || [],
       sales_commissions: parsed.sales_commissions || [],
       product_cost_history: parsed.product_cost_history || [],
-      saas_plans: parsed.saas_plans && parsed.saas_plans.length > 0 ? parsed.saas_plans : SaaSService.getDefaultPlans(),
+      saas_plans: parsed.saas_plans || [],
       saas_quotes: parsed.saas_quotes || [],
       saas_broadcasts: parsed.saas_broadcasts || [],
       damage_records: parsed.damage_records || [],
@@ -558,7 +510,7 @@ function loadDatabase(): DatabaseSchema {
       sales_commission_rules: [],
       sales_commissions: [],
       product_cost_history: [],
-      saas_plans: SaaSService.getDefaultPlans(),
+      saas_plans: [],
       saas_quotes: [],
       saas_broadcasts: [],
       damage_records: [],
@@ -573,22 +525,14 @@ function loadDatabase(): DatabaseSchema {
 function saveDatabase(): void {
   if (!inMemoryData) return;
 
-  // 1. Sempre mantém o espelho ativo no arquivo de fallback/runtime
-  try {
-    fs.writeFileSync(FALLBACK_DB_FILE, JSON.stringify(inMemoryData, null, 2), 'utf-8');
-  } catch {
-    // segue silencioso
-  }
-
-  // 2. Gravação permanente no arquivo principal do projeto
+  // Desktop offline mode: grava exclusivamente no arquivo isolado da máquina do cliente
   try {
     ensureDataDirectory();
     const tempFile = `${DB_FILE}.tmp`;
-    fs.writeFileSync(tempFile, JSON.stringify(inMemoryData, null, 2), 'utf-8');
-    fs.renameSync(tempFile, DB_FILE);
+    fs.writeFileSync(/*turbopackIgnore: true*/ tempFile, JSON.stringify(inMemoryData, null, 2), 'utf-8');
+    fs.renameSync(/*turbopackIgnore: true*/ tempFile, /*turbopackIgnore: true*/ DB_FILE);
   } catch (err: any) {
-    // Em ambientes serverless com filesystem read-only (ex: Cloud Run/Lambda),
-    // o espelho em FALLBACK_DB_FILE e o cache inMemoryData garantem a consistência.
+    console.error('Erro ao gravar banco de dados local:', err);
   }
 }
 

@@ -56,138 +56,35 @@ export class IntegrationHealthService {
       canais_com_pendencia: pendentes,
       canais_offline: offline,
       taxa_saude_percent: taxaSaude,
-      ultima_sincronizacao_geral: '08/10/2026 - 09:31',
+      ultima_sincronizacao_geral: canais.length > 0 ? new Date().toLocaleString('pt-BR') : 'Sem integrações configuradas',
       canais,
       divergencias_destaque: divergencias
     };
   }
 
-  /**
-   * Retorna os 5 canais padronizados com os status requeridos no briefing:
-   * 🟢 Loja física       Sincronizado
-   * 🟢 E-commerce        Sincronizado
-   * 🟢 Mercado Livre     Sincronizado
-   * 🟡 Shopee            3 produtos pendentes
-   * 🔴 API fornecedor    Offline
-   */
   private static getChannels(orgId: string): IntegrationChannelHealth[] {
-    return [
-      {
-        id: 'canal-loja-fisica',
-        organization_id: orgId,
-        nome: 'Loja física',
-        canal: 'LOJA_FISICA',
-        icone_tipo: 'Store',
-        status: 'SINCRONIZADO',
-        status_badge: 'Sincronizado',
-        produtos_sincronizados: 1240,
-        produtos_pendentes: 0,
-        produtos_divergentes: 1,
-        ultima_sincronizacao: '08/10/2026 - 09:31',
-        latencia_ms: 120,
-        is_ativo: true,
-        endpoint_url: 'http://pos-caixa.local:8080/api/v1/sync'
-      },
-      {
-        id: 'canal-ecommerce',
-        organization_id: orgId,
-        nome: 'E-commerce',
-        canal: 'ECOMMERCE',
-        icone_tipo: 'Globe',
-        status: 'SINCRONIZADO',
-        status_badge: 'Sincronizado',
-        produtos_sincronizados: 980,
-        produtos_pendentes: 0,
-        produtos_divergentes: 1,
-        ultima_sincronizacao: '08/10/2026 - 09:30',
-        latencia_ms: 340,
-        is_ativo: true,
-        endpoint_url: 'https://minhadistribuidora.lojavirtual.com.br/api'
-      },
-      {
-        id: 'canal-mercado-livre',
-        organization_id: orgId,
-        nome: 'Mercado Livre',
-        canal: 'MERCADO_LIVRE',
-        icone_tipo: 'ShoppingBag',
-        status: 'SINCRONIZADO',
-        status_badge: 'Sincronizado',
-        produtos_sincronizados: 750,
-        produtos_pendentes: 0,
-        produtos_divergentes: 1,
-        ultima_sincronizacao: '08/10/2026 - 09:28',
-        latencia_ms: 480,
-        is_ativo: true,
-        endpoint_url: 'https://api.mercadolibre.com/items/sync'
-      },
-      {
-        id: 'canal-shopee',
-        organization_id: orgId,
-        nome: 'Shopee',
-        canal: 'SHOPEE',
-        icone_tipo: 'Sparkles',
-        status: 'PENDENTE',
-        status_badge: '3 produtos pendentes',
-        produtos_sincronizados: 640,
-        produtos_pendentes: 3,
-        produtos_divergentes: 3,
-        ultima_sincronizacao: '08/10/2026 - 08:45',
-        latencia_ms: 890,
-        mensagem_erro: 'Fila de sincronização aguardando confirmação do webhook Shopee',
-        is_ativo: true,
-        endpoint_url: 'https://partner.shopeemobile.com/api/v2'
-      },
-      {
-        id: 'canal-api-fornecedor',
-        organization_id: orgId,
-        nome: 'API fornecedor',
-        canal: 'API_FORNECEDOR',
-        icone_tipo: 'ServerOff',
-        status: 'OFFLINE',
-        status_badge: 'Offline',
-        produtos_sincronizados: 0,
-        produtos_pendentes: 14,
-        produtos_divergentes: 0,
-        ultima_sincronizacao: '07/10/2026 - 18:00',
-        latencia_ms: 0,
-        mensagem_erro: 'Connection timeout: Gateway do fornecedor não respondeu ao ping de estoque',
-        is_ativo: false,
-        endpoint_url: 'https://api.fornecedor-central.com.br/catalogo'
-      }
-    ];
+    const db = this.getDb();
+    const activeKeys = (db.integration_api_keys || []).filter(k => k.organization_id === orgId && k.ativo);
+    return activeKeys.map(k => ({
+      id: k.id,
+      organization_id: orgId,
+      nome: k.nome || 'Integração API',
+      canal: 'API_FORNECEDOR' as IntegrationChannelType,
+      icone_tipo: 'Globe',
+      status: 'SINCRONIZADO' as IntegrationSyncStatus,
+      status_badge: 'Ativa',
+      produtos_sincronizados: 0,
+      produtos_pendentes: 0,
+      produtos_divergentes: 0,
+      ultima_sincronizacao: k.ultimo_acesso || k.created_at,
+      latencia_ms: 0,
+      is_ativo: true,
+      endpoint_url: k.webhook_url || ''
+    }));
   }
 
-  /**
-   * Retorna os produtos que apresentam divergência entre os canais
-   */
-  private static getProductDiscrepancies(orgId: string, products: Product[]): IntegrationProductDiscrepancy[] {
-    const parafuso = products.find(p => p.nome.toLowerCase().includes('parafuso')) || products[0];
-
-    return [
-      {
-        product_id: parafuso ? parafuso.id : 'prd-parafuso-demo',
-        sku: parafuso ? parafuso.sku : 'FIX-PAR-8MM',
-        nome: parafuso ? parafuso.nome : 'Parafuso 8mm',
-        saldo_sistema: 10,       // O que o OmniStock tem registrado (Fonte de Verdade)
-        saldo_loja_fisica: 8,    // Loja física mostra 8
-        saldo_mercado_livre: 7,  // Marketplace mostra 7
-        saldo_ecommerce: 6,      // E-commerce mostra 6
-        saldo_shopee: 9,
-        status_sync: 'DIVERGENTE',
-        ultima_tentativa: '08/10/2026 - 09:31'
-      },
-      {
-        product_id: 'prd-demo-tinta',
-        sku: 'QUI-TIN-ACR18L',
-        nome: 'Tinta Acrílica Fosca Premium 18L Branco Neve',
-        saldo_sistema: 25,
-        saldo_loja_fisica: 25,
-        saldo_mercado_livre: 22, // Divergência no ML
-        saldo_ecommerce: 25,
-        status_sync: 'DIVERGENTE',
-        ultima_tentativa: '08/10/2026 - 09:25'
-      }
-    ];
+  private static getProductDiscrepancies(_orgId: string, _products: Product[]): IntegrationProductDiscrepancy[] {
+    return [];
   }
 
   /**
