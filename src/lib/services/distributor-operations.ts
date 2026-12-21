@@ -718,6 +718,8 @@ export class DistributorOperationsService {
   // 11. INICIALIZADOR DE DADOS REALISTAS DE DEMONSTRAÇÃO (APENAS SE VAZIO)
   // --------------------------------------------------------------------------
   static seedInitialDataIfEmpty(orgId: string) {
+    // Desktop offline mode: nunca gera dados demonstrativos/fictícios
+    return;
     const state = getOrgState(orgId);
     if (state.products.length > 0 || state.suppliers.length > 0) return;
 

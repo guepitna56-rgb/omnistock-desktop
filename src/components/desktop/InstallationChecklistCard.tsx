@@ -11,6 +11,7 @@ import {
   RefreshCw,
   GitBranch,
   Loader2,
+  Trash2,
 } from 'lucide-react';
 
 interface HealthData {
@@ -52,6 +53,7 @@ export function InstallationChecklistCard() {
   const [diag, setDiag] = useState<ElectronDiagnostics | null>(null);
   const [loading, setLoading] = useState(true);
   const [importing, setImporting] = useState(false);
+  const [resetting, setResetting] = useState(false);
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -119,6 +121,28 @@ export function InstallationChecklistCard() {
     } finally {
       setImporting(false);
       if (fileInputRef.current) fileInputRef.current.value = '';
+    }
+  };
+
+  const handleResetData = async () => {
+    if (!confirm('Tem certeza que deseja zerar TODOS os produtos, categorias, vendas e movimentações? Sua empresa e usuários serão mantidos (um backup automático será salvo antes).')) {
+      return;
+    }
+    try {
+      setResetting(true);
+      setMessage(null);
+      const res = await fetch('/api/backup/reset', { method: 'POST' });
+      const data = await res.json();
+      if (!res.ok) {
+        setMessage({ type: 'error', text: data.error || 'Erro ao zerar dados.' });
+        return;
+      }
+      setMessage({ type: 'success', text: data.message });
+      await loadChecklist();
+    } catch {
+      setMessage({ type: 'error', text: 'Erro de conexão ao zerar dados.' });
+    } finally {
+      setResetting(false);
     }
   };
 
@@ -312,6 +336,16 @@ export function InstallationChecklistCard() {
             >
               <Upload className="w-4 h-4" />
               <span>{importing ? 'Restaurando...' : 'Importar Backup (.json)'}</span>
+            </button>
+
+            <button
+              type="button"
+              disabled={resetting}
+              onClick={handleResetData}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold rounded-lg transition cursor-pointer"
+            >
+              <Trash2 className="w-4 h-4" />
+              <span>{resetting ? 'Zerando...' : 'Zerar Dados'}</span>
             </button>
 
             <button

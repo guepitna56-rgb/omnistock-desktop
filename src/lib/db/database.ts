@@ -419,6 +419,104 @@ function loadDatabase(): DatabaseSchema {
       stock_ledger_events: parsed.stock_ledger_events || [],
     };
 
+    // Auto-limpeza de registros demonstrativos legados (ex: atualizações vindas da v1.0.0)
+    const demoOrgIds = new Set(['platform-admin', 'distribuidora-demo', 'org-demo']);
+    const demoProdPrefixes = [
+      'prd-parafuso-',
+      'prd-fita-adesiva-',
+      'prd-chave-inglesa-',
+      'prd-parado-valvula-',
+      'prd-baixo-furadeira-',
+      'prd-medio-disjuntor-',
+      'prd-rapido-cabo-',
+    ];
+    let cleanedLegacyDemo = false;
+
+    const origOrgs = inMemoryData.organizations.length;
+    inMemoryData.organizations = inMemoryData.organizations.filter(o => !demoOrgIds.has(o.id));
+    if (inMemoryData.organizations.length !== origOrgs) cleanedLegacyDemo = true;
+
+    const fallbackOrgId = inMemoryData.organizations[0]?.id || 'distribuidora-local';
+    if (inMemoryData.organizations.length === 0) {
+      const nowIso = new Date().toISOString();
+      inMemoryData.organizations.push({
+        id: 'distribuidora-local',
+        nome_fantasia: 'Minha Distribuidora',
+        razao_social: 'Minha Distribuidora Ltda',
+        cnpj: '',
+        email: 'admin@distribuidora.com.br',
+        status: 'ATIVO',
+        plan_id: 'enterprise',
+        subscription_status: 'ATIVO',
+        modules: ['cadastros', 'estoque', 'compras', 'vendas', 'wms', 'logistica', 'financeiro', 'relatorios'],
+        created_at: nowIso,
+        updated_at: nowIso,
+      } as Organization);
+      cleanedLegacyDemo = true;
+    }
+
+    const origUsers = inMemoryData.users.length;
+    inMemoryData.users = inMemoryData.users
+      .filter(u => !u.id.startsWith('usr-superadmin-') && !u.id.startsWith('usr-demo-'))
+      .map(u => {
+        if (demoOrgIds.has(u.organization_id)) {
+          cleanedLegacyDemo = true;
+          return { ...u, organization_id: fallbackOrgId };
+        }
+        return u;
+      });
+    if (inMemoryData.users.length !== origUsers) cleanedLegacyDemo = true;
+
+    const origProds = inMemoryData.products.length;
+    const removedProdIds = new Set<string>();
+    inMemoryData.products = inMemoryData.products.filter(p => {
+      const isDemo = demoOrgIds.has(p.organization_id) || demoProdPrefixes.some(pre => p.id.startsWith(pre));
+      if (isDemo) removedProdIds.add(p.id);
+      return !isDemo;
+    });
+    if (inMemoryData.products.length !== origProds) cleanedLegacyDemo = true;
+
+    const purgeByOrg = (key: keyof DatabaseSchema) => {
+      const arr = inMemoryData![key];
+      if (!Array.isArray(arr)) return;
+      const before = arr.length;
+      (inMemoryData as any)[key] = arr.filter((item: any) => {
+        if (item?.organization_id && demoOrgIds.has(item.organization_id)) return false;
+        if (item?.product_id && removedProdIds.has(item.product_id)) return false;
+        if (typeof item?.id === 'string' && item.id.startsWith('evt-seed-')) return false;
+        return true;
+      });
+      if ((inMemoryData as any)[key].length !== before) cleanedLegacyDemo = true;
+    };
+
+    [
+      'categories', 'warehouses', 'warehouse_locations', 'stock_balances', 'stock_movements',
+      'stock_transfers', 'inventory_sessions', 'inventory_items', 'stock_alerts',
+      'suppliers', 'product_suppliers', 'purchase_orders', 'purchase_order_items',
+      'purchase_receipts', 'purchase_receipt_items', 'customers', 'customer_addresses',
+      'sales_orders', 'sales_order_items', 'sales_order_item_reservations',
+      'sales_order_status_history', 'picking_tasks', 'picking_task_items',
+      'picking_discrepancies', 'checking_tasks', 'checking_task_items',
+      'checking_discrepancies', 'shipments', 'carriers', 'drivers', 'vehicles',
+      'delivery_manifests', 'delivery_manifest_orders', 'delivery_routes', 'route_stops',
+      'deliveries', 'delivery_proofs', 'delivery_occurrences', 'delivery_attempts',
+      'accounts_receivable', 'accounts_payable', 'expenses', 'sales_commissions',
+      'stock_batches', 'stock_ledger_events', 'damage_records', 'audit_logs'
+    ].forEach(k => purgeByOrg(k as keyof DatabaseSchema));
+
+    if (inMemoryData.saas_plans && inMemoryData.saas_plans.length > 0) {
+      inMemoryData.saas_plans = [];
+      cleanedLegacyDemo = true;
+    }
+
+    if (cleanedLegacyDemo) {
+      try {
+        saveDatabase();
+      } catch {
+        // segue silencioso
+      }
+    }
+
     // Sanear saldos residuais com frações decimais em produtos com unidades discretas
     if (inMemoryData.stock_balances && inMemoryData.products) {
       const prodUnits = new Map(inMemoryData.products.map(p => [p.id, (p.unidade || 'UN').toUpperCase()]));

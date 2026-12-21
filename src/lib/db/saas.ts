@@ -553,6 +553,10 @@ export class SaaSService {
   // 4. SEED DO SUPER ADMIN DO SAAS
   // --------------------------------------------------------------------------
   static ensureSuperAdmin(): { user: User; org: Organization } {
+    // Desktop offline mode: desativado para nunca criar org/usuários SaaS
+    return { user: {} as User, org: {} as Organization };
+  }
+  private static _unusedEnsureSuperAdmin(): { user: User; org: Organization } {
     const db = (Database as any).getDbInstance();
 
     // 1. Garantir organização da plataforma OmniStock
