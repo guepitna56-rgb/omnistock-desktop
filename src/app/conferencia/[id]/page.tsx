@@ -269,7 +269,7 @@ function CheckingDetailContent() {
 
   return (
     <AppLayout requiredPermission="CHECKING_VIEW">
-      <div className="space-y-6 pb-12">
+      <div className="space-y-3.5 pb-5">
         {/* Topbar */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -331,7 +331,7 @@ function CheckingDetailContent() {
 
         {/* Input Rápido de Bipagem */}
         {!isConferido && (
-          <div className="bg-white border border-indigo-200 rounded-xl p-5 shadow-xs">
+          <div className="bg-white border border-indigo-200 rounded-xl p-3.5 shadow-xs">
             <form onSubmit={handleBarcodeSubmit} className="space-y-2">
               <label className="text-sm font-semibold text-indigo-700 flex items-center gap-2">
                 <ScanBarcode className="w-5 h-5 text-indigo-600" />
@@ -349,7 +349,7 @@ function CheckingDetailContent() {
                 />
                 <button
                   type="submit"
-                  className="px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-sm font-bold transition shadow-xs"
+                  className="px-4 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-sm font-bold transition shadow-xs"
                 >
                   Registrar Bip
                 </button>
@@ -514,7 +514,7 @@ function CheckingDetailContent() {
         {/* Modal de Divergência de Conferência */}
         {modalItem && (
           <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white border border-slate-200 rounded-xl p-6 max-w-md w-full shadow-xl">
+            <div className="bg-white border border-slate-200 rounded-xl p-4 max-w-md w-full shadow-xl">
               <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2 mb-2">
                 <AlertTriangle className="w-5 h-5 text-rose-600" />
                 Divergência na Conferência Física
@@ -597,7 +597,7 @@ export default function CheckingDetailPage() {
   return (
     <Suspense fallback={
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
-        <div className="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
       </div>
     }>
       <CheckingDetailContent />

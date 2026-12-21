@@ -226,7 +226,7 @@ export default function AjustesEstoquePage() {
 
   return (
     <AppLayout requiredPermission="STOCK_ADJUST">
-      <div className="space-y-6">
+      <div className="space-y-3.5">
         {/* Header */}
         <div>
           <Link
@@ -237,8 +237,8 @@ export default function AjustesEstoquePage() {
             <span>Voltar para Consulta de Estoque</span>
           </Link>
 
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-            <SlidersHorizontal className="w-7 h-7 text-indigo-600" />
+          <h1 className="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
+            <SlidersHorizontal className="w-5 h-5 text-indigo-600" />
             Ajuste Operacional de Estoque
           </h1>
           <p className="text-sm text-slate-500 mt-1">
@@ -286,7 +286,7 @@ export default function AjustesEstoquePage() {
             <p className="text-sm">Carregando catálogo e depósitos...</p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-6">
+          <form onSubmit={handleSubmit} className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs space-y-3.5">
             {/* 1. Depósito e Localização */}
             <div>
               <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">
@@ -519,7 +519,7 @@ export default function AjustesEstoquePage() {
               <button
                 type="submit"
                 disabled={submitting || isNegativeExceeded}
-                className="inline-flex items-center justify-center gap-2 px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg text-sm transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg text-sm transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
               >
                 {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
                 Registrar Ajuste de Estoque

@@ -95,11 +95,11 @@ export default function VendedoresPage() {
 
   return (
     <AppLayout requiredPermission="SELLERS_VIEW">
-      <div className="space-y-6">
+      <div className="space-y-3.5">
         {/* Cabeçalho */}
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-            <UserCheck className="w-7 h-7 text-blue-600" />
+          <h1 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <UserCheck className="w-5 h-5 text-blue-600" />
             Equipe Comercial & Vendedores
           </h1>
           <p className="text-slate-500 text-sm mt-1">
@@ -190,7 +190,7 @@ export default function VendedoresPage() {
         {/* Modal de Configuração de Parâmetros Comerciais */}
         {editingSeller && (
           <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white border border-slate-200 rounded-xl max-w-md w-full p-5 space-y-4 shadow-xl">
+            <div className="bg-white border border-slate-200 rounded-xl max-w-md w-full p-3.5 space-y-4 shadow-xl">
               <div className="flex justify-between items-center border-b border-slate-100 pb-3">
                 <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
                   <Percent className="w-5 h-5 text-blue-600" />

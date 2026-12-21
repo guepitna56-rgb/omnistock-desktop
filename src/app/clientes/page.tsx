@@ -80,12 +80,12 @@ export default function ClientesPage() {
 
   return (
     <AppLayout requiredPermission="CUSTOMERS_VIEW">
-      <div className="space-y-6">
+      <div className="space-y-3.5">
         {/* Cabeçalho */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-              <Users className="w-7 h-7 text-[#FF5F15]" />
+            <h1 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <Users className="w-5 h-5 text-[#FF5F15]" />
               Gestão de Clientes
             </h1>
             <p className="text-slate-500 text-sm mt-1">
@@ -103,47 +103,47 @@ export default function ClientesPage() {
 
         {/* Indicadores Reais */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs">
+          <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-3.5 shadow-xs">
             <div className="flex items-center justify-between">
               <span className="text-slate-500 text-xs font-bold uppercase tracking-wider">Total de Clientes</span>
               <div className="p-2 rounded-lg bg-blue-50 text-blue-600">
                 <Users className="w-5 h-5" />
               </div>
             </div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">{customers.length}</div>
+            <div className="text-lg sm:text-xl font-extrabold text-slate-900 mt-2">{customers.length}</div>
             <span className="text-slate-500 text-xs mt-1 block">Cadastrados na empresa</span>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs">
+          <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-3.5 shadow-xs">
             <div className="flex items-center justify-between">
               <span className="text-slate-500 text-xs font-bold uppercase tracking-wider">Clientes Ativos</span>
               <div className="p-2 rounded-lg bg-emerald-50 text-emerald-600">
                 <CheckCircle2 className="w-5 h-5" />
               </div>
             </div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-2">{ativos}</div>
+            <div className="text-lg sm:text-xl font-extrabold text-emerald-700 mt-2">{ativos}</div>
             <span className="text-slate-500 text-xs mt-1 block">Aptos a comprar</span>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs">
+          <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-3.5 shadow-xs">
             <div className="flex items-center justify-between">
               <span className="text-slate-500 text-xs font-bold uppercase tracking-wider">Bloqueados</span>
               <div className="p-2 rounded-lg bg-amber-50 text-amber-600">
                 <AlertCircle className="w-5 h-5" />
               </div>
             </div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-amber-800 mt-2">{bloqueados}</div>
+            <div className="text-lg sm:text-xl font-extrabold text-amber-800 mt-2">{bloqueados}</div>
             <span className="text-slate-500 text-xs mt-1 block">Compras travadas</span>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs">
+          <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-3.5 shadow-xs">
             <div className="flex items-center justify-between">
               <span className="text-slate-500 text-xs font-bold uppercase tracking-wider">Inativos</span>
               <div className="p-2 rounded-lg bg-slate-100 text-slate-600">
                 <XCircle className="w-5 h-5" />
               </div>
             </div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-slate-700 mt-2">{inativos}</div>
+            <div className="text-lg sm:text-xl font-extrabold text-slate-700 mt-2">{inativos}</div>
             <span className="text-slate-500 text-xs mt-1 block">Cadastros inativados</span>
           </div>
         </div>
@@ -193,7 +193,7 @@ export default function ClientesPage() {
             </div>
           ) : customers.length === 0 ? (
             <div className="p-12 text-center text-slate-500 space-y-3">
-              <Users className="w-12 h-12 text-slate-400 mx-auto" />
+              <Users className="w-9 h-9 text-slate-400 mx-auto" />
               <p className="text-base font-semibold text-slate-800">Nenhum cliente encontrado</p>
               <p className="text-sm text-slate-500">Cadastre seu primeiro cliente ou ajuste os filtros da busca.</p>
               <Link

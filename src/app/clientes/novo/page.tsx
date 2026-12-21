@@ -129,7 +129,7 @@ export default function NovoClientePage() {
 
   return (
     <AppLayout requiredPermission="CUSTOMERS_CREATE">
-      <div className="space-y-6">
+      <div className="space-y-3.5">
         {/* Topo */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -140,8 +140,8 @@ export default function NovoClientePage() {
               <ArrowLeft className="w-5 h-5" />
             </Link>
             <div>
-              <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-                <Users className="w-7 h-7 text-blue-600" />
+              <h1 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <Users className="w-5 h-5 text-blue-600" />
                 Cadastrar Novo Cliente
               </h1>
               <p className="text-slate-500 text-sm mt-0.5">
@@ -158,9 +158,9 @@ export default function NovoClientePage() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-3.5">
           {/* Seção 1: Dados da Empresa / Pessoa */}
-          <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4 shadow-xs">
+          <div className="bg-white border border-slate-200 rounded-xl p-3.5 space-y-4 shadow-xs">
             <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
               <Building2 className="w-5 h-5 text-blue-600" />
               <h2 className="text-base font-semibold text-slate-900">Identificação do Cliente</h2>
@@ -279,7 +279,7 @@ export default function NovoClientePage() {
           </div>
 
           {/* Seção 2: Endereço Principal / Entrega */}
-          <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4 shadow-xs">
+          <div className="bg-white border border-slate-200 rounded-xl p-3.5 space-y-4 shadow-xs">
             <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
               <MapPin className="w-5 h-5 text-emerald-600" />
               <h2 className="text-base font-semibold text-slate-900">Endereço Principal / Entrega Padrão</h2>
@@ -381,7 +381,7 @@ export default function NovoClientePage() {
           </div>
 
           {/* Seção 3: Parâmetros Comerciais */}
-          <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4 shadow-xs">
+          <div className="bg-white border border-slate-200 rounded-xl p-3.5 space-y-4 shadow-xs">
             <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
               <CreditCard className="w-5 h-5 text-purple-600" />
               <h2 className="text-base font-semibold text-slate-900">Condições Comerciais & Vendedor</h2>
@@ -460,7 +460,7 @@ export default function NovoClientePage() {
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm rounded-lg shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm rounded-lg shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
             >
               <Save className="w-4 h-4" />
               {loading ? 'Salvando...' : 'Cadastrar Cliente'}

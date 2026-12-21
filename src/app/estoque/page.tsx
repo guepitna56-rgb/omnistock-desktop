@@ -128,12 +128,12 @@ export default function EstoquePage() {
 
   return (
     <AppLayout requiredPermission="STOCK_VIEW">
-      <div className="space-y-6">
+      <div className="space-y-3.5">
         {/* Header e Ações Operacionais */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-              <Boxes className="w-7 h-7 text-blue-600" />
+            <h1 className="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
+              <Boxes className="w-5 h-5 text-blue-600" />
               Controle Geral de Estoque
             </h1>
             <p className="text-sm text-slate-500 mt-1">
@@ -186,11 +186,11 @@ export default function EstoquePage() {
           <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex items-center justify-between">
             <div>
               <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Volume Físico Total</span>
-              <p className="text-2xl font-extrabold text-slate-900 mt-1">
+              <p className="text-lg font-extrabold text-slate-900 mt-1">
                 {totalPecas.toLocaleString('pt-BR')} <span className="text-xs font-normal text-slate-500">unidades</span>
               </p>
             </div>
-            <div className="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
               <Boxes className="w-5 h-5" />
             </div>
           </div>
@@ -198,11 +198,11 @@ export default function EstoquePage() {
           <div className="bg-white p-4 rounded-xl border border-amber-200 shadow-xs flex items-center justify-between">
             <div>
               <span className="text-xs font-bold text-amber-600 uppercase tracking-wider">Estoque Baixo (Reposição)</span>
-              <p className="text-2xl font-extrabold text-amber-900 mt-1">
+              <p className="text-lg font-extrabold text-amber-900 mt-1">
                 {totalBaixo} <span className="text-xs font-normal text-amber-700">produtos</span>
               </p>
             </div>
-            <div className="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
               <AlertTriangle className="w-5 h-5" />
             </div>
           </div>
@@ -210,11 +210,11 @@ export default function EstoquePage() {
           <div className="bg-white p-4 rounded-xl border border-rose-200 shadow-xs flex items-center justify-between">
             <div>
               <span className="text-xs font-bold text-rose-600 uppercase tracking-wider">Itens Zerados (Sem Saldo)</span>
-              <p className="text-2xl font-extrabold text-rose-900 mt-1">
+              <p className="text-lg font-extrabold text-rose-900 mt-1">
                 {totalZerado} <span className="text-xs font-normal text-rose-700">produtos</span>
               </p>
             </div>
-            <div className="w-10 h-10 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center">
               <X className="w-5 h-5" />
             </div>
           </div>
@@ -276,7 +276,7 @@ export default function EstoquePage() {
             </div>
           ) : stockItems.length === 0 ? (
             <div className="p-12 text-center max-w-md mx-auto">
-              <Boxes className="w-10 h-10 text-slate-300 mx-auto mb-3" />
+              <Boxes className="w-8 h-8 text-slate-300 mx-auto mb-3" />
               <h3 className="text-base font-semibold text-slate-900">Nenhum registro de estoque encontrado</h3>
               <p className="text-sm text-slate-500 mt-1 mb-4">
                 Cadastre seus produtos e registre entradas de mercadoria para visualizar os saldos operacionais.
@@ -296,20 +296,20 @@ export default function EstoquePage() {
               <table className="w-full text-left text-sm text-slate-600 border-collapse">
                 <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase font-semibold text-slate-500 tracking-wider">
                   <tr>
-                    <th className="px-6 py-3">Produto & Código</th>
-                    <th className="px-6 py-3">Categoria</th>
-                    <th className="px-6 py-3 text-center">Unidade</th>
-                    <th className="px-6 py-3 text-right">Saldo Físico</th>
-                    <th className="px-6 py-3 text-right">Disponível</th>
-                    <th className="px-6 py-3 text-right">Est. Mínimo</th>
-                    <th className="px-6 py-3 text-center">Status Operacional</th>
-                    <th className="px-6 py-3 text-right">Ações</th>
+                    <th className="px-4 py-3">Produto & Código</th>
+                    <th className="px-4 py-3">Categoria</th>
+                    <th className="px-4 py-3 text-center">Unidade</th>
+                    <th className="px-4 py-3 text-right">Saldo Físico</th>
+                    <th className="px-4 py-3 text-right">Disponível</th>
+                    <th className="px-4 py-3 text-right">Est. Mínimo</th>
+                    <th className="px-4 py-3 text-center">Status Operacional</th>
+                    <th className="px-4 py-3 text-right">Ações</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {stockItems.map((item) => (
                     <tr key={item.product_id} className="hover:bg-slate-50/75 transition-colors">
-                      <td className="px-6 py-4">
+                      <td className="px-4 py-4">
                         <div className="font-semibold text-slate-900">{item.nome}</div>
                         <div className="flex items-center gap-2 mt-0.5 text-xs text-slate-400">
                           <span className="font-mono bg-slate-100 text-slate-700 px-1.5 py-0.2 rounded border border-slate-200">
@@ -323,28 +323,28 @@ export default function EstoquePage() {
                           )}
                         </div>
                       </td>
-                      <td className="px-6 py-4 text-xs text-slate-600">
+                      <td className="px-4 py-4 text-xs text-slate-600">
                         {item.categoria_nome}
                       </td>
-                      <td className="px-6 py-4 text-center">
+                      <td className="px-4 py-4 text-center">
                         <span className="text-xs font-semibold px-2 py-0.5 bg-slate-100 text-slate-700 rounded">
                           {item.unidade}
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-right">
+                      <td className="px-4 py-4 text-right">
                         <span className="font-extrabold text-slate-900 text-base">
                           {item.estoque_total.toLocaleString('pt-BR')}
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-right">
+                      <td className="px-4 py-4 text-right">
                         <span className="font-bold text-emerald-600">
                           {item.disponivel.toLocaleString('pt-BR')}
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-right text-xs text-slate-500">
+                      <td className="px-4 py-4 text-right text-xs text-slate-500">
                         {item.estoque_minimo}
                       </td>
-                      <td className="px-6 py-4 text-center">
+                      <td className="px-4 py-4 text-center">
                         {item.status_estoque === 'SEM_ESTOQUE' ? (
                           <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
                             SEM ESTOQUE
@@ -359,7 +359,7 @@ export default function EstoquePage() {
                           </span>
                         )}
                       </td>
-                      <td className="px-6 py-4 text-right">
+                      <td className="px-4 py-4 text-right">
                         <div className="flex items-center justify-end gap-1.5">
                           <Link
                             href={`/estoque/localizacao?search=${encodeURIComponent(item.sku)}`}
@@ -408,7 +408,7 @@ export default function EstoquePage() {
         {viewingItem && (
           <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
             <div className="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-              <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+              <div className="px-4 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
                 <div>
                   <h3 className="font-semibold text-slate-900">{viewingItem.nome}</h3>
                   <span className="text-xs font-mono text-slate-500">SKU: {viewingItem.sku}</span>
@@ -421,7 +421,7 @@ export default function EstoquePage() {
                 </button>
               </div>
 
-              <div className="p-6 space-y-4">
+              <div className="p-4 space-y-4">
                 <div className="flex items-center justify-between p-3 bg-blue-50/70 border border-blue-200 rounded-lg">
                   <span className="text-xs font-semibold text-blue-800">Saldo Consolidado Total:</span>
                   <span className="text-lg font-bold text-blue-900">
@@ -465,7 +465,7 @@ export default function EstoquePage() {
                 )}
               </div>
 
-              <div className="px-6 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+              <div className="px-4 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
                 <div className="flex gap-2">
                   {canEntry && (
                     <Link

@@ -3,7 +3,6 @@
 import React, { useState, useEffect, createContext, useContext } from 'react';
 import Link from 'next/link';
 import { DesktopUpdateBanner } from '@/components/desktop/DesktopUpdateBanner';
-import { FirstAccessSecurityModal } from '@/components/desktop/FirstAccessSecurityModal';
 import { usePathname, useRouter } from 'next/navigation';
 import { 
   Boxes, 
@@ -1053,59 +1052,39 @@ export function AppLayout({ children, requiredPermission, requiredModule }: AppL
                 );
               }
 
+              const sectionVisible = !section.module || isSectionModuleEnabled;
+              if (!sectionVisible) return null;
+
+              const visibleItems = permittedItems.filter(
+                (item) => !item.module || hasModule(item.module)
+              );
+              if (visibleItems.length === 0) return null;
+
               return (
-                <div key={idx} className="space-y-1">
-                  <div className="px-3 flex items-center justify-between">
+                <div key={idx} className="space-y-0.5">
+                  <div className="px-2.5 flex items-center justify-between">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                       {section.title}
                     </span>
-                    {section.module && !isSectionModuleEnabled && (
-                      <span className="flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.2 rounded bg-indigo-950 text-indigo-400 border border-indigo-800/60 uppercase">
-                        <Lock className="w-2.5 h-2.5" />
-                        Upgrade
-                      </span>
-                    )}
                   </div>
 
-                  <div className="pt-1 space-y-1">
-                    {permittedItems.map((item) => {
+                  <div className="pt-0.5 space-y-0.5">
+                    {visibleItems.map((item) => {
                       const isActive = pathname === item.href;
                       const Icon = item.icon;
-                      const itemModuleEnabled = item.module ? hasModule(item.module) : isSectionModuleEnabled;
-
-                      if (!itemModuleEnabled) {
-                        return (
-                          <Link
-                            key={item.href}
-                            href={item.href}
-                            onClick={() => setSidebarOpen(false)}
-                            title={`Módulo ${item.module} não incluso no plano atual`}
-                            className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-300 hover:bg-slate-800/40 transition group opacity-75"
-                          >
-                            <div className="flex items-center gap-2.5 truncate">
-                              <Icon className="w-4 h-4 text-slate-600 group-hover:text-slate-500 shrink-0" />
-                              <span className="truncate">{item.label}</span>
-                            </div>
-                            <span className="flex items-center gap-0.5 text-[10px] px-1.5 py-0.5 rounded bg-slate-950 text-amber-400 border border-amber-500/20 group-hover:border-amber-500/40 shrink-0">
-                              <Lock className="w-2.5 h-2.5" />
-                              <span className="hidden sm:inline">Upgrade</span>
-                            </span>
-                          </Link>
-                        );
-                      }
 
                       return (
                         <Link
                           key={item.href}
                           href={item.href}
                           onClick={() => setSidebarOpen(false)}
-                          className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all ${
+                          className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
                             isActive
-                              ? 'bg-gradient-to-r from-[#FF5F15] to-[#EA580C] text-white font-bold shadow-md shadow-orange-950/20'
+                              ? 'bg-gradient-to-r from-[#FF5F15] to-[#EA580C] text-white font-bold shadow-sm shadow-orange-950/20'
                               : 'text-slate-300 hover:bg-slate-800/70 hover:text-white'
                           }`}
                         >
-                          <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-slate-400 group-hover:text-[#FF7A38]'}`} />
+                          <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-white' : 'text-slate-400 group-hover:text-[#FF7A38]'}`} />
                           <span className="truncate">{item.label}</span>
                         </Link>
                       );
@@ -1285,7 +1264,6 @@ export function AppLayout({ children, requiredPermission, requiredModule }: AppL
 
           {/* Banner de Atualização Automática (Electron Desktop) */}
           <DesktopUpdateBanner />
-          <FirstAccessSecurityModal />
 
           {/* Topbar Universal Desktop — Limpa, Compacta e Sem Clutter */}
           <header className="hidden lg:flex h-12 border-b border-slate-200 bg-white px-4 items-center justify-between sticky top-0 z-20">

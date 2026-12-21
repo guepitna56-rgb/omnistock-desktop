@@ -166,7 +166,7 @@ function ShipmentDetailContent() {
 
   return (
     <AppLayout requiredPermission="SHIPPING_VIEW">
-      <div className="space-y-6 pb-12">
+      <div className="space-y-3.5 pb-5">
         {/* Topbar */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -226,10 +226,10 @@ function ShipmentDetailContent() {
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
           {/* Formulário de Expedição */}
-          <div className="md:col-span-2 space-y-6">
-            <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
+          <div className="md:col-span-2 space-y-3.5">
+            <div className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-xs">
               <h2 className="text-base font-semibold text-slate-900 flex items-center gap-2 mb-4">
                 <Truck className="w-4 h-4 text-emerald-600" />
                 Dados do Despacho & Transporte
@@ -328,7 +328,7 @@ function ShipmentDetailContent() {
             </div>
 
             {/* Itens da Remessa */}
-            <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
+            <div className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-xs">
               <h2 className="text-base font-semibold text-slate-900 flex items-center gap-2 mb-3">
                 <Package className="w-4 h-4 text-slate-500" />
                 Itens a Expedir ({shipment.items.length} produtos / {totalUnits} unidades)
@@ -362,8 +362,8 @@ function ShipmentDetailContent() {
           </div>
 
           {/* Dados do Cliente e Endereço */}
-          <div className="space-y-6">
-            <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4">
+          <div className="space-y-3.5">
+            <div className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-xs space-y-4">
               <h2 className="text-base font-semibold text-slate-900 flex items-center gap-2">
                 <Building2 className="w-4 h-4 text-blue-600" />
                 Dados do Destinatário
@@ -422,7 +422,7 @@ export default function ShipmentDetailPage() {
   return (
     <Suspense fallback={
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
-        <div className="w-10 h-10 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin" />
       </div>
     }>
       <ShipmentDetailContent />

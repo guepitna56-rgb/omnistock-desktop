@@ -76,7 +76,7 @@ export default function StagnantStockPage() {
 
   return (
     <AppLayout>
-      <div className="space-y-6 pb-12">
+      <div className="space-y-3.5 pb-5">
         {/* CABEÇALHO */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-5">
           <div>
@@ -92,8 +92,8 @@ export default function StagnantStockPage() {
                 <DollarSign className="w-3.5 h-3.5 text-blue-600" /> Gestão de Capital Imobilizado
               </span>
             </div>
-            <h1 className="text-2xl md:text-3xl font-bold text-slate-900 flex items-center gap-3">
-              <Clock className="w-7 h-7 text-blue-600" />
+            <h1 className="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-3">
+              <Clock className="w-5 h-5 text-blue-600" />
               Produtos Parados & Giro de Estoque
             </h1>
             <p className="text-slate-500 text-sm mt-1">
@@ -115,8 +115,8 @@ export default function StagnantStockPage() {
 
         {/* CARD CENTRAL */}
         {summary && (
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs relative overflow-hidden">
-            <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
+          <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs relative overflow-hidden">
+            <div className="flex flex-col md:flex-row md:items-start justify-between gap-3.5">
               {/* BLOCO ESQUERDO: TOTAL GERAL E BOTÃO PRINCIPAL */}
               <div className="space-y-4 max-w-sm">
                 <div>
@@ -126,7 +126,7 @@ export default function StagnantStockPage() {
                   <span className="text-slate-500 text-sm font-semibold tracking-wider uppercase block mt-0.5">
                     ESTOQUE
                   </span>
-                  <div className="text-3xl md:text-4xl font-bold text-slate-900 mt-1">
+                  <div className="text-xl md:text-4xl font-bold text-slate-900 mt-1">
                     R$ {summary.valor_total_estoque.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </div>
                   <span className="text-xs text-slate-500 block mt-1">

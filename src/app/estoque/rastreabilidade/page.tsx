@@ -124,7 +124,7 @@ export default function StockTraceabilityPage() {
 
   return (
     <AppLayout>
-      <div className="space-y-6 pb-12">
+      <div className="space-y-3.5 pb-5">
         {/* CABEÇALHO */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-800 pb-5">
           <div>
@@ -140,8 +140,8 @@ export default function StockTraceabilityPage() {
                 <Shield className="w-3.5 h-3.5" /> Rastreabilidade & Auditoria
               </span>
             </div>
-            <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 flex items-center gap-3">
-              <History className="w-7 h-7 text-orange-600" />
+            <h1 className="text-lg md:text-xl font-extrabold text-slate-900 flex items-center gap-3">
+              <History className="w-5 h-5 text-orange-600" />
               Quem Mexeu no Estoque?
             </h1>
             <p className="text-slate-500 text-sm mt-1">
@@ -194,7 +194,7 @@ export default function StockTraceabilityPage() {
         </div>
 
         {/* SEÇÃO PRINCIPAL COM LAYOUT EM 2 COLUNAS: FILTROS/PRODUTOS E LINHA DO TEMPO */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
           {/* COLUNA ESQUERDA: SELEÇÃO RÁPIDA DE PRODUTO & FILTROS POR OPERADOR */}
           <div className="lg:col-span-4 space-y-4">
             {/* CARD SELETOR DE PRODUTOS */}
@@ -342,7 +342,7 @@ export default function StockTraceabilityPage() {
           <div className="lg:col-span-8 space-y-4">
             {/* SE ESTIVER EM MODO FOCO DE PRODUTO ESPECÍFICO */}
             {productFocus && (
-              <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
+              <div className="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs">
                 {/* CABEÇALHO DO ITEM SELECIONADO */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
                   <div>
@@ -402,17 +402,17 @@ export default function StockTraceabilityPage() {
                   </h3>
 
                   {productFocus.timeline.length === 0 ? (
-                    <div className="p-8 text-center text-slate-500 bg-slate-50 rounded-xl border border-slate-200">
+                    <div className="p-4 text-center text-slate-500 bg-slate-50 rounded-xl border border-slate-200">
                       Nenhuma movimentação registrada para este item.
                     </div>
                   ) : (
-                    <div className="relative border-l-2 border-slate-200 ml-4 pl-6 space-y-6">
+                    <div className="relative border-l-2 border-slate-200 ml-4 pl-6 space-y-3.5">
                       {productFocus.timeline.map((item, idx) => {
                         const isEntrada = item.sinal === '+';
                         return (
                           <div key={item.id || idx} className="relative group">
                             {/* ÍCONE NA LINHA DO TEMPO */}
-                            <div className={`absolute -left-[35px] top-1.5 w-7 h-7 rounded-full border-2 flex items-center justify-center shadow-xs transition ${
+                            <div className={`absolute -left-[35px] top-1.5 w-5 h-5 rounded-full border-2 flex items-center justify-center shadow-xs transition ${
                               isEntrada 
                                 ? 'bg-emerald-50 border-emerald-400 text-emerald-600 group-hover:bg-emerald-100' 
                                 : 'bg-red-50 border-red-400 text-red-600 group-hover:bg-red-100'
@@ -491,7 +491,7 @@ export default function StockTraceabilityPage() {
             )}
 
             {/* AUDITORIA GLOBAL / TODAS AS MOVIMENTAÇÕES RECENTES */}
-            <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
+            <div className="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                 <div>
                   <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">

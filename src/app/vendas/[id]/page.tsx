@@ -201,7 +201,7 @@ function VendaDetalhesContent() {
     return (
       <AppLayout requiredPermission="SALES_VIEW">
         <div className="p-12 text-center text-slate-400 space-y-3">
-          <ShoppingBag className="w-12 h-12 text-slate-600 mx-auto" />
+          <ShoppingBag className="w-9 h-9 text-slate-600 mx-auto" />
           <p className="text-base text-slate-300">Pedido não localizado</p>
           <Link href="/vendas" className="inline-block text-blue-400 text-sm hover:underline">
             Voltar para listagem
@@ -217,7 +217,7 @@ function VendaDetalhesContent() {
 
   return (
     <AppLayout requiredPermission="SALES_VIEW">
-      <div className="space-y-6">
+      <div className="space-y-3.5">
       {/* Topo */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
@@ -292,7 +292,7 @@ function VendaDetalhesContent() {
       )}
 
       {/* Grid de Informações */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
         {/* Card Cliente */}
         <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-2 shadow-xs">
           <div className="flex items-center gap-2 text-slate-700 font-semibold text-sm border-b border-slate-100 pb-2">
@@ -354,7 +354,7 @@ function VendaDetalhesContent() {
       </div>
 
       {/* Tabela de Itens e Reservas */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs space-y-3 p-5">
+      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs space-y-3 p-3.5">
         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
           <h2 className="text-base font-semibold text-slate-900 flex items-center gap-2">
             <Boxes className="w-5 h-5 text-blue-600" />
@@ -449,7 +449,7 @@ function VendaDetalhesContent() {
       </div>
 
       {/* Linha do Tempo de Status (Auditoria Operacional) */}
-      <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4 shadow-xs">
+      <div className="bg-white border border-slate-200 rounded-xl p-3.5 space-y-4 shadow-xs">
         <h3 className="text-sm font-semibold text-slate-900 border-b border-slate-100 pb-2 flex items-center gap-2">
           <Clock className="w-4 h-4 text-blue-600" />
           Histórico Operacional & Trilha de Auditoria
@@ -475,7 +475,7 @@ function VendaDetalhesContent() {
       {/* Modal de Cancelamento */}
       {showCancelModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-xl max-w-md w-full p-5 space-y-4 shadow-xl">
+          <div className="bg-white border border-slate-200 rounded-xl max-w-md w-full p-3.5 space-y-4 shadow-xl">
             <div className="flex justify-between items-center border-b border-slate-100 pb-3">
               <h3 className="text-base font-bold text-rose-600 flex items-center gap-2">
                 <XCircle className="w-5 h-5" />

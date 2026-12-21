@@ -261,12 +261,12 @@ export default function InventarioPage() {
 
   return (
     <AppLayout requiredPermission="INVENTORY_VIEW">
-      <div className="space-y-6">
+      <div className="space-y-3.5">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-              <ClipboardCheck className="w-7 h-7 text-blue-600" />
+            <h1 className="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
+              <ClipboardCheck className="w-5 h-5 text-blue-600" />
               Inventário Operacional & Contagem
             </h1>
             <p className="text-sm text-slate-500 mt-1">
@@ -322,7 +322,7 @@ export default function InventarioPage() {
             </div>
           ) : sessions.length === 0 ? (
             <div className="p-12 text-center max-w-md mx-auto">
-              <ClipboardCheck className="w-10 h-10 text-slate-300 mx-auto mb-3" />
+              <ClipboardCheck className="w-8 h-8 text-slate-300 mx-auto mb-3" />
               <h3 className="text-base font-semibold text-slate-900">Nenhum inventário realizado</h3>
               <p className="text-sm text-slate-500 mt-1 mb-6">
                 Abra uma sessão de inventário para iniciar a contagem física das localizações e ajustar divergências.
@@ -346,39 +346,39 @@ export default function InventarioPage() {
               <table className="w-full text-left text-sm text-slate-600 border-collapse">
                 <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase font-semibold text-slate-500 tracking-wider">
                   <tr>
-                    <th className="px-6 py-3">Sessão / Nome</th>
-                    <th className="px-6 py-3">Depósito</th>
-                    <th className="px-6 py-3">Tipo</th>
-                    <th className="px-6 py-3 text-center">Progresso Contagem</th>
-                    <th className="px-6 py-3 text-center">Divergências</th>
-                    <th className="px-6 py-3 text-center">Status</th>
-                    <th className="px-6 py-3 text-right">Ação</th>
+                    <th className="px-4 py-3">Sessão / Nome</th>
+                    <th className="px-4 py-3">Depósito</th>
+                    <th className="px-4 py-3">Tipo</th>
+                    <th className="px-4 py-3 text-center">Progresso Contagem</th>
+                    <th className="px-4 py-3 text-center">Divergências</th>
+                    <th className="px-4 py-3 text-center">Status</th>
+                    <th className="px-4 py-3 text-right">Ação</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {sessions.map((s) => (
                     <tr key={s.id} className="hover:bg-slate-50/75 transition-colors">
-                      <td className="px-6 py-4">
+                      <td className="px-4 py-4">
                         <div className="font-semibold text-slate-900">{s.nome}</div>
                         <div className="text-xs text-slate-400 mt-0.5">
                           Aberto em {new Date(s.created_at).toLocaleDateString('pt-BR')} por {s.responsavel_nome}
                         </div>
                       </td>
-                      <td className="px-6 py-4 text-xs font-medium text-slate-800">
+                      <td className="px-4 py-4 text-xs font-medium text-slate-800">
                         {s.deposito_nome}
                       </td>
-                      <td className="px-6 py-4 text-xs">
+                      <td className="px-4 py-4 text-xs">
                         <span className="font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
                           {s.tipo}
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-center text-xs">
+                      <td className="px-4 py-4 text-center text-xs">
                         <span className="font-semibold text-slate-800">
                           {s.itensContados} / {s.totalItens}
                         </span>{' '}
                         itens
                       </td>
-                      <td className="px-6 py-4 text-center">
+                      <td className="px-4 py-4 text-center">
                         {s.itensDivergentes > 0 ? (
                           <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
                             {s.itensDivergentes} divergência(s)
@@ -387,7 +387,7 @@ export default function InventarioPage() {
                           <span className="text-xs text-slate-400">0</span>
                         )}
                       </td>
-                      <td className="px-6 py-4 text-center">
+                      <td className="px-4 py-4 text-center">
                         {s.status === 'EM_CONTAGEM' ? (
                           <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
                             Em Contagem
@@ -406,7 +406,7 @@ export default function InventarioPage() {
                           </span>
                         )}
                       </td>
-                      <td className="px-6 py-4 text-right">
+                      <td className="px-4 py-4 text-right">
                         <button
                           onClick={() => openSessionDetail(s)}
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg text-xs font-semibold transition-colors border border-blue-200"
@@ -427,7 +427,7 @@ export default function InventarioPage() {
         {isCreateModalOpen && (
           <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
             <div className="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-              <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+              <div className="px-4 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
                 <h3 className="font-semibold text-slate-900">Iniciar Sessão de Inventário</h3>
                 <button
                   onClick={() => setIsCreateModalOpen(false)}
@@ -437,7 +437,7 @@ export default function InventarioPage() {
                 </button>
               </div>
 
-              <form onSubmit={handleCreateSession} className="p-6 space-y-4">
+              <form onSubmit={handleCreateSession} className="p-4 space-y-4">
                 {modalError && (
                   <div className="p-3 rounded-lg bg-rose-50 text-rose-800 border border-rose-200 text-sm flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
@@ -545,7 +545,7 @@ export default function InventarioPage() {
         {activeSession && (
           <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
             <div className="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-              <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+              <div className="px-4 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
                 <div>
                   <h3 className="font-bold text-slate-900 text-base">{activeSession.nome}</h3>
                   <div className="text-xs text-slate-500 mt-0.5">
@@ -561,14 +561,14 @@ export default function InventarioPage() {
                 </button>
               </div>
 
-              <div className="flex-1 overflow-y-auto p-6 space-y-4">
+              <div className="flex-1 overflow-y-auto p-4 space-y-4">
                 {loadingItems ? (
                   <div className="p-12 text-center text-slate-400">
                     <Loader2 className="w-8 h-8 animate-spin text-blue-600 mx-auto mb-2" />
                     <p className="text-sm">Carregando itens para contagem...</p>
                   </div>
                 ) : sessionItems.length === 0 ? (
-                  <div className="p-8 text-center text-slate-500 text-sm">
+                  <div className="p-4 text-center text-slate-500 text-sm">
                     Nenhum item vinculado a este inventário.
                   </div>
                 ) : (
@@ -663,7 +663,7 @@ export default function InventarioPage() {
               </div>
 
               {/* Rodapé do Modal com Ações de Aprovação ou Cancelamento */}
-              <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+              <div className="px-4 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
                 <div>
                   {activeSession.status !== 'FINALIZADO' && activeSession.status !== 'CANCELADO' && canCancel && (
                     <button

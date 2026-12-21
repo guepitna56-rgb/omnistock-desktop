@@ -1,6 +1,6 @@
 {
   "name": "omnistock-desktop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "OmniStock Desktop — Gestão de Estoque e Armazém para Distribuidoras",
   "private": true,
   "main": "electron/main.cjs",

@@ -319,7 +319,7 @@ function NovoPedidoContent() {
 
   return (
     <AppLayout requiredPermission="SALES_CREATE">
-      <div className="space-y-6">
+      <div className="space-y-3.5">
         {/* Topo */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -330,8 +330,8 @@ function NovoPedidoContent() {
               <ArrowLeft className="w-5 h-5" />
             </Link>
             <div>
-              <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-                <ShoppingBag className="w-7 h-7 text-blue-600" />
+              <h1 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <ShoppingBag className="w-5 h-5 text-blue-600" />
                 Emitir Novo Pedido de Venda
               </h1>
               <p className="text-slate-500 text-sm mt-0.5">
@@ -356,10 +356,10 @@ function NovoPedidoContent() {
         )}
 
         {/* Formulário Principal */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
           {/* Seção Esquerda: Cabeçalho do Pedido */}
-          <div className="md:col-span-2 space-y-6">
-            <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4 shadow-xs">
+          <div className="md:col-span-2 space-y-3.5">
+            <div className="bg-white border border-slate-200 rounded-xl p-3.5 space-y-4 shadow-xs">
               <h2 className="text-base font-semibold text-slate-900 border-b border-slate-100 pb-2">
                 Informações Gerais do Pedido
               </h2>
@@ -449,7 +449,7 @@ function NovoPedidoContent() {
             </div>
 
             {/* Seção Itens do Pedido */}
-            <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4 shadow-xs">
+            <div className="bg-white border border-slate-200 rounded-xl p-3.5 space-y-4 shadow-xs">
               <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                 <h2 className="text-base font-semibold text-slate-900 flex items-center gap-2">
                   <Boxes className="w-5 h-5 text-blue-600" />
@@ -466,7 +466,7 @@ function NovoPedidoContent() {
               </div>
 
               {items.length === 0 ? (
-                <div className="p-8 text-center text-slate-500 border border-dashed border-slate-200 rounded-lg">
+                <div className="p-4 text-center text-slate-500 border border-dashed border-slate-200 rounded-lg">
                   <p className="text-sm">Nenhum item adicionado ao pedido.</p>
                   <button
                     type="button"
@@ -602,8 +602,8 @@ function NovoPedidoContent() {
           </div>
 
           {/* Seção Direita: Resumo Financeiro & Condições */}
-          <div className="space-y-6">
-            <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4 shadow-xs">
+          <div className="space-y-3.5">
+            <div className="bg-white border border-slate-200 rounded-xl p-3.5 space-y-4 shadow-xs">
               <h2 className="text-base font-semibold text-slate-900 border-b border-slate-100 pb-2">
                 Resumo do Pedido
               </h2>

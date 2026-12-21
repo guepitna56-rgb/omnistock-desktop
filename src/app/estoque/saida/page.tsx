@@ -244,7 +244,7 @@ export default function SaidaEstoquePage() {
 
   return (
     <AppLayout requiredPermission="STOCK_EXIT">
-      <div className="space-y-6">
+      <div className="space-y-3.5">
         {/* Header */}
         <div>
           <Link
@@ -255,8 +255,8 @@ export default function SaidaEstoquePage() {
             <span>Voltar para Consulta de Estoque</span>
           </Link>
 
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-            <ArrowUpCircle className="w-7 h-7 text-rose-600" />
+          <h1 className="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
+            <ArrowUpCircle className="w-5 h-5 text-rose-600" />
             Saída Manual de Estoque
           </h1>
           <p className="text-sm text-slate-500 mt-1">
@@ -304,7 +304,7 @@ export default function SaidaEstoquePage() {
             <p className="text-sm">Carregando catálogo e depósitos...</p>
           </div>
         ) : (
-          <form onSubmit={handlePreSubmit} className="bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-6">
+          <form onSubmit={handlePreSubmit} className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs space-y-3.5">
             {/* 1. Seleção de Depósito e Localização */}
             <div>
               <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">
@@ -540,7 +540,7 @@ export default function SaidaEstoquePage() {
               <button
                 type="submit"
                 disabled={submitting || isInsufficient || currentBalance === 0}
-                className="inline-flex items-center justify-center gap-2 px-6 py-2 bg-rose-600 hover:bg-rose-700 text-white font-medium rounded-lg text-sm transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-medium rounded-lg text-sm transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
                 Registrar Saída de Estoque
@@ -552,10 +552,10 @@ export default function SaidaEstoquePage() {
         {/* Modal de Confirmação Explicita (Requisito 41) */}
         {confirmOpen && (
           <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-md p-6 space-y-4">
+            <div className="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-md p-4 space-y-4">
               <div className="flex items-center gap-3">
                 <div className="p-2.5 rounded-full bg-rose-100 text-rose-600">
-                  <AlertTriangle className="w-6 h-6" />
+                  <AlertTriangle className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="font-bold text-slate-900 text-base">Confirmar Saída Física</h3>

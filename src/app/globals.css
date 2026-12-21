@@ -47,7 +47,7 @@ body {
 /* Densidade compacta otimizada para telas de Desktop/Notebook */
 @media (min-width: 1024px) {
   html {
-    font-size: 13.5px;
+    font-size: 12.5px;
   }
 }
 

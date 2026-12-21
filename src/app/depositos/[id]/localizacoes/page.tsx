@@ -309,7 +309,7 @@ function LocalizacoesContent() {
 
   return (
     <AppLayout requiredPermission="LOCATION_VIEW">
-      <div className="space-y-5">
+      <div className="space-y-3">
         {/* Breadcrumb e Header */}
         <div>
           <Link
@@ -323,8 +323,8 @@ function LocalizacoesContent() {
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-                  <Layers className="w-7 h-7 text-blue-600" />
+                <h1 className="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
+                  <Layers className="w-5 h-5 text-blue-600" />
                   Estrutura Física: {warehouse?.nome || 'Carregando...'}
                 </h1>
                 <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800 border border-blue-200">
@@ -406,7 +406,7 @@ function LocalizacoesContent() {
               <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total de Posições</span>
               <Boxes className="w-4 h-4 text-blue-600" />
             </div>
-            <div className="text-2xl font-bold font-mono text-slate-900 mt-1.5">{stats.total}</div>
+            <div className="text-lg font-bold font-mono text-slate-900 mt-1.5">{stats.total}</div>
             <p className="text-[11px] text-slate-400 mt-0.5">Endereços no galpão</p>
           </div>
 
@@ -415,7 +415,7 @@ function LocalizacoesContent() {
               <span className="text-xs font-semibold text-purple-700 uppercase tracking-wider">Fácil Acesso (Chão)</span>
               <span className="w-2 h-2 rounded-full bg-purple-500" />
             </div>
-            <div className="text-2xl font-bold font-mono text-purple-900 mt-1.5">{stats.picking}</div>
+            <div className="text-lg font-bold font-mono text-purple-900 mt-1.5">{stats.picking}</div>
             <p className="text-[11px] text-slate-400 mt-0.5">Nível 01 • Pega direto na mão</p>
           </div>
 
@@ -424,7 +424,7 @@ function LocalizacoesContent() {
               <span className="text-xs font-semibold text-blue-700 uppercase tracking-wider">Estoque Alto (Reserva)</span>
               <span className="w-2 h-2 rounded-full bg-blue-500" />
             </div>
-            <div className="text-2xl font-bold font-mono text-blue-900 mt-1.5">{stats.armazenagem}</div>
+            <div className="text-lg font-bold font-mono text-blue-900 mt-1.5">{stats.armazenagem}</div>
             <p className="text-[11px] text-slate-400 mt-0.5">Níveis 02+ • Estoque alto / escada</p>
           </div>
 
@@ -433,7 +433,7 @@ function LocalizacoesContent() {
               <span className="text-xs font-semibold text-emerald-700 uppercase tracking-wider">Posições Ativas</span>
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             </div>
-            <div className="text-2xl font-bold font-mono text-emerald-900 mt-1.5">{stats.ativas}</div>
+            <div className="text-lg font-bold font-mono text-emerald-900 mt-1.5">{stats.ativas}</div>
             <p className="text-[11px] text-slate-400 mt-0.5">Disponíveis para estoque</p>
           </div>
         </div>
@@ -549,8 +549,8 @@ function LocalizacoesContent() {
             </div>
           ) : locations.length === 0 ? (
             <div className="p-12 text-center max-w-lg mx-auto">
-              <div className="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-4 text-blue-600 shadow-inner">
-                <Sparkles className="w-7 h-7" />
+              <div className="w-8 h-8 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-4 text-blue-600 shadow-inner">
+                <Sparkles className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-slate-900">Nenhum endereço físico cadastrado neste depósito</h3>
               <p className="text-sm text-slate-500 mt-1 mb-6">
@@ -841,7 +841,7 @@ function LocalizacoesContent() {
         {isModalOpen && (
           <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
             <div className="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-              <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+              <div className="px-4 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
                 <h3 className="font-semibold text-slate-900">
                   {editingLocation ? 'Editar Localização Física' : 'Cadastrar Nova Localização'}
                 </h3>
@@ -853,7 +853,7 @@ function LocalizacoesContent() {
                 </button>
               </div>
 
-              <form onSubmit={handleSave} className="p-6 space-y-4">
+              <form onSubmit={handleSave} className="p-4 space-y-4">
                 {modalError && (
                   <div className="p-3 rounded-lg bg-rose-50 text-rose-800 border border-rose-200 text-sm flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />

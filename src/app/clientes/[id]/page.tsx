@@ -210,7 +210,7 @@ function ClienteDetalhesContent() {
     return (
       <AppLayout requiredPermission="CUSTOMERS_VIEW">
         <div className="p-12 text-center text-slate-400 space-y-3">
-          <Users className="w-12 h-12 text-slate-600 mx-auto" />
+          <Users className="w-9 h-9 text-slate-600 mx-auto" />
           <p className="text-base text-slate-300">Cliente não localizado</p>
           <Link href="/clientes" className="inline-block text-blue-400 text-sm hover:underline">
             Voltar para listagem
@@ -222,7 +222,7 @@ function ClienteDetalhesContent() {
 
   return (
     <AppLayout requiredPermission="CUSTOMERS_VIEW">
-      <div className="space-y-6">
+      <div className="space-y-3.5">
         {/* Topo / Barra de Retorno e Status */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -237,7 +237,7 @@ function ClienteDetalhesContent() {
                 <span className="font-mono text-blue-700 font-bold text-xs bg-blue-50 border border-blue-200 px-2 py-0.5 rounded">
                   {customer.code}
                 </span>
-                <h1 className="text-2xl font-bold text-slate-900">{customer.name}</h1>
+                <h1 className="text-lg font-bold text-slate-900">{customer.name}</h1>
               </div>
               {customer.trade_name && (
                 <p className="text-slate-500 text-sm mt-0.5">Nome Fantasia: {customer.trade_name}</p>
@@ -344,8 +344,8 @@ function ClienteDetalhesContent() {
 
         {/* Conteúdo Aba 1: Dados Cadastrais */}
         {activeTab === 'dados' && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="md:col-span-2 bg-white border border-slate-200 rounded-xl p-5 space-y-4 shadow-xs">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <div className="md:col-span-2 bg-white border border-slate-200 rounded-xl p-3.5 space-y-4 shadow-xs">
               <h3 className="text-base font-semibold text-slate-900 border-b border-slate-100 pb-2">
                 Informações Gerais
               </h3>
@@ -386,7 +386,7 @@ function ClienteDetalhesContent() {
               )}
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4 shadow-xs">
+            <div className="bg-white border border-slate-200 rounded-xl p-3.5 space-y-4 shadow-xs">
               <h3 className="text-base font-semibold text-slate-900 border-b border-slate-100 pb-2 flex items-center gap-2">
                 <CreditCard className="w-5 h-5 text-purple-600" />
                 Parâmetros Comerciais
@@ -475,7 +475,7 @@ function ClienteDetalhesContent() {
             {/* Modal Adicionar Endereço */}
             {showAddressModal && (
               <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-                <div className="bg-white border border-slate-200 rounded-xl max-w-lg w-full p-5 space-y-4 shadow-xl">
+                <div className="bg-white border border-slate-200 rounded-xl max-w-lg w-full p-3.5 space-y-4 shadow-xl">
                   <div className="flex justify-between items-center border-b border-slate-100 pb-3">
                     <h3 className="text-lg font-bold text-slate-900">Novo Endereço</h3>
                     <button onClick={() => setShowAddressModal(false)} className="text-slate-400 hover:text-slate-600 cursor-pointer">
@@ -616,8 +616,8 @@ function ClienteDetalhesContent() {
         {activeTab === 'pedidos' && (
           <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
             {customer.recent_orders.length === 0 ? (
-              <div className="p-8 text-center text-slate-500">
-                <ShoppingBag className="w-10 h-10 text-slate-400 mx-auto mb-2" />
+              <div className="p-4 text-center text-slate-500">
+                <ShoppingBag className="w-8 h-8 text-slate-400 mx-auto mb-2" />
                 <p className="text-sm">Nenhum pedido de venda registrado para este cliente ainda.</p>
                 <Link
                   href={`/vendas/novo?cliente=${customer.id}`}

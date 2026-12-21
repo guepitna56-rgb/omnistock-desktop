@@ -90,7 +90,7 @@ export default function StockLocationTrackingPage() {
 
   return (
     <AppLayout requiredPermission="STOCK_VIEW" requiredModule="estoque">
-      <div className="space-y-6">
+      <div className="space-y-3.5">
         {/* Header Principal */}
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
@@ -98,7 +98,7 @@ export default function StockLocationTrackingPage() {
               <MapPin className="w-4 h-4" />
               <span>Rastreamento Físico & Endereçamento WMS</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1 flex items-center gap-2.5">
+            <h1 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight mt-1 flex items-center gap-2.5">
               <span>Onde Está Meu Estoque?</span>
             </h1>
             <p className="text-sm text-slate-500 mt-1 max-w-3xl">
@@ -130,7 +130,7 @@ export default function StockLocationTrackingPage() {
         {summary && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Card 1: Em Depósitos Físicos */}
-            <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
+            <div className="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                   Depósitos & Galpões
@@ -140,7 +140,7 @@ export default function StockLocationTrackingPage() {
                 </div>
               </div>
               <div className="mt-3">
-                <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-mono">
+                <span className="text-lg sm:text-xl font-extrabold text-slate-900 font-mono">
                   {summary.total_em_depositos_fixos.toLocaleString('pt-BR')}
                 </span>
                 <span className="text-xs text-slate-400 block mt-0.5">unidades prontas para venda</span>
@@ -152,7 +152,7 @@ export default function StockLocationTrackingPage() {
             </div>
 
             {/* Card 2: Em Veículos / Trânsito */}
-            <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
+            <div className="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                   Veículos & Em Rota
@@ -162,7 +162,7 @@ export default function StockLocationTrackingPage() {
                 </div>
               </div>
               <div className="mt-3">
-                <span className="text-2xl sm:text-3xl font-extrabold text-purple-900 font-mono">
+                <span className="text-lg sm:text-xl font-extrabold text-purple-900 font-mono">
                   {summary.total_em_veiculos.toLocaleString('pt-BR')}
                 </span>
                 <span className="text-xs text-slate-400 block mt-0.5">unidades embarcadas</span>
@@ -174,7 +174,7 @@ export default function StockLocationTrackingPage() {
             </div>
 
             {/* Card 3: Área de Separação / WMS */}
-            <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
+            <div className="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                   Área de Separação
@@ -184,7 +184,7 @@ export default function StockLocationTrackingPage() {
                 </div>
               </div>
               <div className="mt-3">
-                <span className="text-2xl sm:text-3xl font-extrabold text-amber-900 font-mono">
+                <span className="text-lg sm:text-xl font-extrabold text-amber-900 font-mono">
                   {summary.total_em_separacao_operacional.toLocaleString('pt-BR')}
                 </span>
                 <span className="text-xs text-slate-400 block mt-0.5">unidades no picking/checkout</span>
@@ -196,7 +196,7 @@ export default function StockLocationTrackingPage() {
             </div>
 
             {/* Card 4: SKUs Multi-Local */}
-            <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
+            <div className="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                   Itens Multi-Local
@@ -206,7 +206,7 @@ export default function StockLocationTrackingPage() {
                 </div>
               </div>
               <div className="mt-3">
-                <span className="text-2xl sm:text-3xl font-extrabold text-emerald-900 font-mono">
+                <span className="text-lg sm:text-xl font-extrabold text-emerald-900 font-mono">
                   {summary.percentual_multi_local}%
                 </span>
                 <span className="text-xs text-slate-400 block mt-0.5">
@@ -332,7 +332,7 @@ export default function StockLocationTrackingPage() {
           </div>
         ) : products.length === 0 ? (
           <div className="p-16 text-center bg-white rounded-xl border border-slate-200 space-y-2">
-            <Package className="w-10 h-10 text-slate-300 mx-auto" />
+            <Package className="w-8 h-8 text-slate-300 mx-auto" />
             <h3 className="text-sm font-bold text-slate-800">Nenhum produto encontrado neste filtro</h3>
             <p className="text-xs text-slate-400 max-w-sm mx-auto">
               Tente redefinir os filtros ou a palavra-chave da busca.
@@ -343,7 +343,7 @@ export default function StockLocationTrackingPage() {
             {products.map((prod) => (
               <div 
                 key={prod.product_id}
-                className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:border-blue-300 transition-all space-y-4"
+                className="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-xs hover:border-blue-300 transition-all space-y-4"
               >
                 {/* Header do Card do Produto */}
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
@@ -370,7 +370,7 @@ export default function StockLocationTrackingPage() {
                   <div className="flex items-baseline sm:flex-col sm:items-end gap-2 sm:gap-0 shrink-0">
                     <div className="flex items-baseline gap-1.5">
                       <span className="text-xs text-slate-500 font-semibold">Estoque Total:</span>
-                      <span className="text-2xl font-black text-slate-900 font-mono">
+                      <span className="text-lg font-black text-slate-900 font-mono">
                         {prod.estoque_total.toLocaleString('pt-BR')}
                       </span>
                       <span className="text-xs font-bold text-slate-500 uppercase">{prod.unidade}</span>
@@ -484,7 +484,7 @@ export default function StockLocationTrackingPage() {
         {viewingProduct && (
           <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
             <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-              <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+              <div className="px-4 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
                 <div className="flex items-center gap-2.5">
                   <div className="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
                     <MapPin className="w-5 h-5" />
@@ -504,7 +504,7 @@ export default function StockLocationTrackingPage() {
                 </button>
               </div>
 
-              <div className="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+              <div className="p-4 space-y-3 max-h-[75vh] overflow-y-auto">
                 {/* Resumo Consolidado */}
                 <div className="grid grid-cols-3 gap-3 p-4 bg-slate-50 rounded-xl border border-slate-200 text-center">
                   <div>
@@ -584,7 +584,7 @@ export default function StockLocationTrackingPage() {
                 </div>
               </div>
 
-              <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+              <div className="px-4 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
                 <Link
                   href={`/estoque/transferencias?product_id=${viewingProduct.product_id}`}
                   className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5"

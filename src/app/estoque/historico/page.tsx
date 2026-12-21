@@ -106,11 +106,11 @@ export default function HistoricoMovimentacoesPage() {
 
   return (
     <AppLayout requiredPermission="STOCK_HISTORY_VIEW">
-      <div className="space-y-6">
+      <div className="space-y-3.5">
         {/* Header */}
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-            <History className="w-7 h-7 text-blue-600" />
+          <h1 className="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
+            <History className="w-5 h-5 text-blue-600" />
             Histórico & Auditoria de Movimentações
           </h1>
           <p className="text-sm text-slate-500 mt-1">
@@ -191,7 +191,7 @@ export default function HistoricoMovimentacoesPage() {
             </div>
           ) : movements.length === 0 ? (
             <div className="p-12 text-center max-w-md mx-auto">
-              <History className="w-10 h-10 text-slate-300 mx-auto mb-3" />
+              <History className="w-8 h-8 text-slate-300 mx-auto mb-3" />
               <h3 className="text-base font-semibold text-slate-900">Nenhuma movimentação registrada</h3>
               <p className="text-sm text-slate-500 mt-1">
                 Todas as operações de entrada, saída e ajuste alimentarão esta trilha auditada em tempo real.
@@ -203,14 +203,14 @@ export default function HistoricoMovimentacoesPage() {
                 <table className="w-full text-left text-sm text-slate-600 border-collapse">
                   <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase font-semibold text-slate-500 tracking-wider">
                     <tr>
-                      <th className="px-6 py-3">Data / Hora</th>
-                      <th className="px-6 py-3">Produto & SKU</th>
-                      <th className="px-6 py-3 text-center">Tipo</th>
-                      <th className="px-6 py-3 text-right">Qtd.</th>
-                      <th className="px-6 py-3 text-right">Saldo Ant. ➔ Post.</th>
-                      <th className="px-6 py-3">Localização</th>
-                      <th className="px-6 py-3">Operador</th>
-                      <th className="px-6 py-3 text-right">Detalhe</th>
+                      <th className="px-4 py-3">Data / Hora</th>
+                      <th className="px-4 py-3">Produto & SKU</th>
+                      <th className="px-4 py-3 text-center">Tipo</th>
+                      <th className="px-4 py-3 text-right">Qtd.</th>
+                      <th className="px-4 py-3 text-right">Saldo Ant. ➔ Post.</th>
+                      <th className="px-4 py-3">Localização</th>
+                      <th className="px-4 py-3">Operador</th>
+                      <th className="px-4 py-3 text-right">Detalhe</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
@@ -221,34 +221,34 @@ export default function HistoricoMovimentacoesPage() {
                       };
                       return (
                         <tr key={mov.id} className="hover:bg-slate-50/75 transition-colors">
-                          <td className="px-6 py-4 text-xs font-mono text-slate-500 whitespace-nowrap">
+                          <td className="px-4 py-4 text-xs font-mono text-slate-500 whitespace-nowrap">
                             {new Date(mov.created_at).toLocaleString('pt-BR')}
                           </td>
-                          <td className="px-6 py-4">
+                          <td className="px-4 py-4">
                             <div className="font-semibold text-slate-900 text-xs">{mov.produto_nome}</div>
                             <div className="font-mono text-[11px] text-slate-400">SKU: {mov.produto_sku}</div>
                           </td>
-                          <td className="px-6 py-4 text-center">
+                          <td className="px-4 py-4 text-center">
                             <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold border ${badge.color}`}>
                               {badge.label}
                             </span>
                           </td>
-                          <td className="px-6 py-4 text-right font-bold text-slate-900">
+                          <td className="px-4 py-4 text-right font-bold text-slate-900">
                             {mov.quantidade > 0 ? `+${mov.quantidade}` : mov.quantidade} {mov.produto_unidade}
                           </td>
-                          <td className="px-6 py-4 text-right text-xs whitespace-nowrap">
+                          <td className="px-4 py-4 text-right text-xs whitespace-nowrap">
                             <span className="text-slate-400">{mov.saldo_anterior}</span>{' '}
                             <span className="text-slate-300">➔</span>{' '}
                             <strong className="text-slate-900">{mov.saldo_posterior}</strong>
                           </td>
-                          <td className="px-6 py-4 text-xs">
+                          <td className="px-4 py-4 text-xs">
                             <div className="text-slate-700 font-medium">{mov.deposito_nome}</div>
                             <div className="font-mono text-slate-400 mt-0.5">{mov.localizacao_codigo}</div>
                           </td>
-                          <td className="px-6 py-4 text-xs text-slate-600">
+                          <td className="px-4 py-4 text-xs text-slate-600">
                             {mov.user_nome}
                           </td>
-                          <td className="px-6 py-4 text-right">
+                          <td className="px-4 py-4 text-right">
                             <button
                               onClick={() => setViewingMov(mov)}
                               title="Visualizar Detalhes Imutáveis"
@@ -298,7 +298,7 @@ export default function HistoricoMovimentacoesPage() {
         {viewingMov && (
           <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
             <div className="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-              <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+              <div className="px-4 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-5 h-5 text-emerald-600" />
                   <h3 className="font-semibold text-slate-900">Registro de Movimentação Imutável</h3>
@@ -311,7 +311,7 @@ export default function HistoricoMovimentacoesPage() {
                 </button>
               </div>
 
-              <div className="p-6 space-y-4">
+              <div className="p-4 space-y-4">
                 <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs font-mono text-slate-600 flex items-center justify-between">
                   <span>ID: {viewingMov.id}</span>
                   <span>{new Date(viewingMov.created_at).toLocaleString('pt-BR')}</span>
@@ -382,7 +382,7 @@ export default function HistoricoMovimentacoesPage() {
                 </div>
               </div>
 
-              <div className="px-6 py-3 bg-slate-50 border-t border-slate-100 flex justify-end">
+              <div className="px-4 py-3 bg-slate-50 border-t border-slate-100 flex justify-end">
                 <button
                   type="button"
                   onClick={() => setViewingMov(null)}

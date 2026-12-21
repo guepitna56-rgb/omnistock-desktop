@@ -386,7 +386,7 @@ function TransferenciasContent() {
 
   return (
     <AppLayout requiredPermission="STOCK_TRANSFER">
-      <div className="space-y-6">
+      <div className="space-y-3.5">
         {/* Header Superior */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
@@ -397,8 +397,8 @@ function TransferenciasContent() {
               <span>/</span>
               <span className="text-slate-800 font-semibold">Transferências</span>
             </div>
-            <h1 className="text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-              <ArrowLeftRight className="w-7 h-7 text-blue-600" />
+            <h1 className="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
+              <ArrowLeftRight className="w-5 h-5 text-blue-600" />
               Transferências de Estoque
             </h1>
             <p className="text-sm text-slate-500 mt-0.5">
@@ -505,10 +505,10 @@ function TransferenciasContent() {
         {/* ABA 1: FORMULÁRIO COMPLETO DE TRANSFERÊNCIA */}
         {/* ============================================================ */}
         {activeTab === 'nova' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
             <div className="lg:col-span-8">
               <form onSubmit={handleSaveTransfer} className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-                <div className="px-6 py-4 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between">
+                <div className="px-4 py-4 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between">
                   <div>
                     <h2 className="font-bold text-slate-900 text-base flex items-center gap-2">
                       <ArrowLeftRight className="w-5 h-5 text-blue-600" />
@@ -520,7 +520,7 @@ function TransferenciasContent() {
                   </div>
                 </div>
 
-                <div className="p-6 space-y-6">
+                <div className="p-4 space-y-3.5">
                   {formError && (
                     <div className="p-4 rounded-xl bg-rose-50 text-rose-800 border border-rose-200 text-sm flex items-start gap-2.5">
                       <AlertCircle className="w-5 h-5 shrink-0 text-rose-600 mt-0.5" />
@@ -855,11 +855,11 @@ function TransferenciasContent() {
                   </div>
                 </div>
 
-                <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-3">
+                <div className="px-4 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-3">
                   <button
                     type="submit"
                     disabled={submitting || !canTransfer}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-sm transition shadow-sm disabled:opacity-50 cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-sm transition shadow-sm disabled:opacity-50 cursor-pointer"
                   >
                     {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
                     Confirmar e Executar Transferência
@@ -870,7 +870,7 @@ function TransferenciasContent() {
 
             {/* Sidebar informativo com resumo */}
             <div className="lg:col-span-4 space-y-4">
-              <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+              <div className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
                 <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
                   <Boxes className="w-4 h-4 text-blue-600" />
                   Resumo da Movimentação
@@ -925,7 +925,7 @@ function TransferenciasContent() {
               </div>
 
               {/* Card de Atalho para o Histórico */}
-              <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
+              <div className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
                 <div>
                   <h4 className="font-bold text-slate-900 text-xs">Acompanhar Cargas</h4>
                   <p className="text-[11px] text-slate-500 mt-0.5">
@@ -953,22 +953,22 @@ function TransferenciasContent() {
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
               <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
                 <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Total Registrado</span>
-                <p className="text-2xl font-black text-slate-900 mt-1">{transfers.length}</p>
+                <p className="text-lg font-black text-slate-900 mt-1">{transfers.length}</p>
               </div>
 
               <div className="bg-white p-4 rounded-xl border border-amber-200 shadow-2xs">
                 <span className="text-xs font-bold text-amber-600 uppercase tracking-wider">Em Trânsito</span>
-                <p className="text-2xl font-black text-amber-900 mt-1">{inTransitCount}</p>
+                <p className="text-lg font-black text-amber-900 mt-1">{inTransitCount}</p>
               </div>
 
               <div className="bg-white p-4 rounded-xl border border-emerald-200 shadow-2xs">
                 <span className="text-xs font-bold text-emerald-600 uppercase tracking-wider">Recebidas</span>
-                <p className="text-2xl font-black text-emerald-900 mt-1">{finishedCount}</p>
+                <p className="text-lg font-black text-emerald-900 mt-1">{finishedCount}</p>
               </div>
 
               <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
                 <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Canceladas</span>
-                <p className="text-2xl font-black text-slate-700 mt-1">{canceledCount}</p>
+                <p className="text-lg font-black text-slate-700 mt-1">{canceledCount}</p>
               </div>
             </div>
 
@@ -1026,7 +1026,7 @@ function TransferenciasContent() {
                 </div>
               ) : filteredHistory.length === 0 ? (
                 <div className="p-12 text-center max-w-md mx-auto">
-                  <ArrowLeftRight className="w-10 h-10 text-slate-300 mx-auto mb-3" />
+                  <ArrowLeftRight className="w-8 h-8 text-slate-300 mx-auto mb-3" />
                   <h3 className="text-base font-semibold text-slate-900">
                     Nenhuma transferência encontrada
                   </h3>
@@ -1048,34 +1048,34 @@ function TransferenciasContent() {
                   <table className="w-full text-left text-sm text-slate-600 border-collapse">
                     <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase font-semibold text-slate-500 tracking-wider">
                       <tr>
-                        <th className="px-6 py-3">Produto</th>
-                        <th className="px-6 py-3 text-center">Qtd.</th>
-                        <th className="px-6 py-3">Origem</th>
-                        <th className="px-6 py-3">Destino</th>
-                        <th className="px-6 py-3 text-center">Status</th>
-                        <th className="px-6 py-3">Data</th>
-                        <th className="px-6 py-3 text-right">Ações</th>
+                        <th className="px-4 py-3">Produto</th>
+                        <th className="px-4 py-3 text-center">Qtd.</th>
+                        <th className="px-4 py-3">Origem</th>
+                        <th className="px-4 py-3">Destino</th>
+                        <th className="px-4 py-3 text-center">Status</th>
+                        <th className="px-4 py-3">Data</th>
+                        <th className="px-4 py-3 text-right">Ações</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
                       {filteredHistory.map((t) => (
                         <tr key={t.id} className="hover:bg-slate-50/75 transition-colors">
-                          <td className="px-6 py-4">
+                          <td className="px-4 py-4">
                             <div className="font-semibold text-slate-900">{t.produto_nome}</div>
                             <div className="text-xs font-mono text-slate-400">SKU: {t.produto_sku}</div>
                           </td>
-                          <td className="px-6 py-4 text-center font-bold text-slate-900 font-mono">
+                          <td className="px-4 py-4 text-center font-bold text-slate-900 font-mono">
                             {formatLocaleQuantity(t.quantidade)}
                           </td>
-                          <td className="px-6 py-4 text-xs">
+                          <td className="px-4 py-4 text-xs">
                             <div className="font-medium text-slate-800">{t.origem_deposito_nome}</div>
                             <div className="font-mono text-slate-500 mt-0.5">Local: {t.origem_localizacao_codigo}</div>
                           </td>
-                          <td className="px-6 py-4 text-xs">
+                          <td className="px-4 py-4 text-xs">
                             <div className="font-medium text-slate-800">{t.destino_deposito_nome}</div>
                             <div className="font-mono text-slate-500 mt-0.5">Local: {t.destino_localizacao_codigo}</div>
                           </td>
-                          <td className="px-6 py-4 text-center">
+                          <td className="px-4 py-4 text-center">
                             {t.status === 'EM_TRANSFERENCIA' ? (
                               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
                                 <Clock className="w-3 h-3 text-amber-600" />
@@ -1093,10 +1093,10 @@ function TransferenciasContent() {
                               </span>
                             )}
                           </td>
-                          <td className="px-6 py-4 text-xs text-slate-500">
+                          <td className="px-4 py-4 text-xs text-slate-500">
                             {new Date(t.created_at).toLocaleDateString('pt-BR')}
                           </td>
-                          <td className="px-6 py-4 text-right">
+                          <td className="px-4 py-4 text-right">
                             {t.status === 'EM_TRANSFERENCIA' && canTransfer && (
                               <div className="flex items-center justify-end gap-1.5">
                                 <button

@@ -131,12 +131,12 @@ export default function VendasPage() {
 
   return (
     <AppLayout requiredPermission="SALES_VIEW">
-      <div className="space-y-6">
+      <div className="space-y-3.5">
         {/* Cabeçalho */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-              <ShoppingBag className="w-7 h-7 text-[#FF5F15]" />
+            <h1 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <ShoppingBag className="w-5 h-5 text-[#FF5F15]" />
               Pedidos de Venda & Comercial
             </h1>
             <p className="text-slate-500 text-sm mt-1">
@@ -155,14 +155,14 @@ export default function VendasPage() {
         {/* Dashboard Comercial Integrado (KPIs 100% Reais) */}
         {stats && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs">
+            <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-3.5 shadow-xs">
               <div className="flex items-center justify-between">
                 <span className="text-slate-500 text-xs font-bold uppercase tracking-wider">Faturamento Aprovado</span>
                 <div className="p-2 rounded-lg bg-emerald-50 text-emerald-600">
                   <DollarSign className="w-5 h-5" />
                 </div>
               </div>
-              <div className="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-2 font-mono">
+              <div className="text-lg sm:text-xl font-extrabold text-emerald-700 mt-2 font-mono">
                 R$ {stats.valorTotalAprovado.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
               </div>
               <span className="text-slate-500 text-xs mt-1 block">Pedidos confirmados no sistema</span>
@@ -170,7 +170,7 @@ export default function VendasPage() {
 
             <div 
               onClick={() => setStatusFilter(statusFilter === 'AGUARDANDO_SEPARACAO' ? 'all' : 'AGUARDANDO_SEPARACAO')}
-              className={`bg-white border rounded-xl p-4 sm:p-5 shadow-xs cursor-pointer transition hover:border-blue-400 ${
+              className={`bg-white border rounded-xl p-4 sm:p-3.5 shadow-xs cursor-pointer transition hover:border-blue-400 ${
                 statusFilter === 'AGUARDANDO_SEPARACAO' ? 'border-blue-500 ring-2 ring-blue-500/20' : 'border-slate-200'
               }`}
               title="Clique para filtrar por Aguardando Separação"
@@ -181,7 +181,7 @@ export default function VendasPage() {
                   <Boxes className="w-5 h-5" />
                 </div>
               </div>
-              <div className="text-2xl sm:text-3xl font-extrabold text-blue-600 mt-2">{stats.aguardandoSeparacao}</div>
+              <div className="text-lg sm:text-xl font-extrabold text-blue-600 mt-2">{stats.aguardandoSeparacao}</div>
               <span className="text-slate-500 text-xs mt-1 flex items-center justify-between">
                 <span>Estoque reservado</span>
                 <span className="text-[10px] text-blue-600 font-bold underline">
@@ -190,25 +190,25 @@ export default function VendasPage() {
               </span>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs">
+            <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-3.5 shadow-xs">
               <div className="flex items-center justify-between">
                 <span className="text-slate-500 text-xs font-bold uppercase tracking-wider">Pedidos no Mês</span>
                 <div className="p-2 rounded-lg bg-purple-50 text-purple-600">
                   <ShoppingBag className="w-5 h-5" />
                 </div>
               </div>
-              <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">{stats.pedidosMes}</div>
+              <div className="text-lg sm:text-xl font-extrabold text-slate-900 mt-2">{stats.pedidosMes}</div>
               <span className="text-slate-500 text-xs mt-1 block">({stats.pedidosHoje} emitidos hoje)</span>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs">
+            <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-3.5 shadow-xs">
               <div className="flex items-center justify-between">
                 <span className="text-slate-500 text-xs font-bold uppercase tracking-wider">Ticket Médio</span>
                 <div className="p-2 rounded-lg bg-amber-50 text-amber-600">
                   <TrendingUp className="w-5 h-5" />
                 </div>
               </div>
-              <div className="text-2xl sm:text-3xl font-extrabold text-amber-800 mt-2 font-mono">
+              <div className="text-lg sm:text-xl font-extrabold text-amber-800 mt-2 font-mono">
                 R$ {stats.ticketMedio.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
               </div>
               <span className="text-slate-500 text-xs mt-1 block">Média por pedido aprovado</span>
@@ -262,7 +262,7 @@ export default function VendasPage() {
             </div>
           ) : orders.length === 0 ? (
             <div className="p-12 text-center text-slate-500 space-y-3">
-              <ShoppingBag className="w-12 h-12 text-slate-400 mx-auto" />
+              <ShoppingBag className="w-9 h-9 text-slate-400 mx-auto" />
               <p className="text-base font-semibold text-slate-800">Nenhum pedido de venda encontrado</p>
               <p className="text-sm text-slate-500">Crie seu primeiro pedido comercial para reservar estoque.</p>
               <Link

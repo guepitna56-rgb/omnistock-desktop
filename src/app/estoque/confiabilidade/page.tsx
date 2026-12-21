@@ -162,7 +162,7 @@ export default function StockReliabilityPage() {
 
   return (
     <AppLayout requiredPermission="STOCK_VIEW" requiredModule="estoque">
-      <div className="space-y-6">
+      <div className="space-y-3.5">
         {/* Toast Notifier */}
         {toastMessage && (
           <div 
@@ -189,7 +189,7 @@ export default function StockReliabilityPage() {
               <ShieldCheck className="w-4 h-4" />
               <span>Garantia de Integridade e Verdade Operacional</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1 flex items-center gap-2.5">
+            <h1 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight mt-1 flex items-center gap-2.5">
               <span>Central de Confiabilidade do Estoque</span>
             </h1>
             <p className="text-sm text-slate-500 mt-1 max-w-3xl">
@@ -221,7 +221,7 @@ export default function StockReliabilityPage() {
         {summary && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Card 1: Precisão Atual */}
-            <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs relative overflow-hidden flex flex-col justify-between">
+            <div className="p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-xs relative overflow-hidden flex flex-col justify-between">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                   Precisão do Estoque
@@ -237,7 +237,7 @@ export default function StockReliabilityPage() {
                 </span>
               </div>
               <div className="mt-3 flex items-baseline gap-2">
-                <span className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight font-mono">
+                <span className="text-xl sm:text-4xl font-black text-slate-900 tracking-tight font-mono">
                   {summary.precisao_atual_percent.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
                 </span>
                 <span className="text-xs text-slate-400 font-medium">taxa de acurácia</span>
@@ -258,7 +258,7 @@ export default function StockReliabilityPage() {
             </div>
 
             {/* Card 2: Produtos Cadastrados */}
-            <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex flex-col justify-between">
+            <div className="p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex flex-col justify-between">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                   Produtos Cadastrados
@@ -266,7 +266,7 @@ export default function StockReliabilityPage() {
                 <Package className="w-4 h-4 text-slate-400" />
               </div>
               <div className="mt-3">
-                <span className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight font-mono">
+                <span className="text-xl sm:text-4xl font-black text-slate-900 tracking-tight font-mono">
                   {summary.produtos_cadastrados.toLocaleString('pt-BR')}
                 </span>
                 <p className="text-xs text-slate-400 mt-1">
@@ -279,7 +279,7 @@ export default function StockReliabilityPage() {
             </div>
 
             {/* Card 3: Produtos Conferidos */}
-            <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex flex-col justify-between">
+            <div className="p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex flex-col justify-between">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                   Produtos Conferidos
@@ -287,7 +287,7 @@ export default function StockReliabilityPage() {
                 <CheckCircle2 className="w-4 h-4 text-emerald-500" />
               </div>
               <div className="mt-3">
-                <span className="text-3xl sm:text-4xl font-black text-emerald-600 tracking-tight font-mono">
+                <span className="text-xl sm:text-4xl font-black text-emerald-600 tracking-tight font-mono">
                   {summary.produtos_conferidos.toLocaleString('pt-BR')}
                 </span>
                 <p className="text-xs text-slate-400 mt-1">
@@ -301,7 +301,7 @@ export default function StockReliabilityPage() {
             </div>
 
             {/* Card 4: Divergências Detectadas */}
-            <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex flex-col justify-between">
+            <div className="p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex flex-col justify-between">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                   Divergências
@@ -309,7 +309,7 @@ export default function StockReliabilityPage() {
                 <AlertTriangle className="w-4 h-4 text-rose-500" />
               </div>
               <div className="mt-3">
-                <span className={`text-3xl sm:text-4xl font-black tracking-tight font-mono ${
+                <span className={`text-xl sm:text-4xl font-black tracking-tight font-mono ${
                   summary.produtos_divergentes > 0 ? 'text-rose-600' : 'text-slate-900'
                 }`}>
                   {summary.produtos_divergentes.toLocaleString('pt-BR')}
@@ -328,10 +328,10 @@ export default function StockReliabilityPage() {
 
         {/* BANNER DE ALERTA OPERACIONAL (Conforme o exemplo do usuário: ⚠ 87 produtos precisam de conferência) */}
         {summary && (summary.produtos_divergentes > 0 || summary.produtos_pendentes_conferencia > 0) && (
-          <div className="p-4 sm:p-5 rounded-2xl bg-amber-500/10 border-2 border-amber-500/30 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="p-4 sm:p-3.5 rounded-2xl bg-amber-500/10 border-2 border-amber-500/30 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="flex items-start sm:items-center gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-700 flex items-center justify-center shrink-0">
-                <AlertTriangle className="w-6 h-6" />
+              <div className="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-700 flex items-center justify-center shrink-0">
+                <AlertTriangle className="w-5 h-5" />
               </div>
               <div>
                 <h3 className="font-extrabold text-amber-950 text-base flex items-center gap-2">
@@ -504,7 +504,7 @@ export default function StockReliabilityPage() {
             </div>
           ) : items.length === 0 ? (
             <div className="p-12 text-center space-y-2">
-              <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto" />
+              <CheckCircle2 className="w-8 h-8 text-emerald-500 mx-auto" />
               <h3 className="text-sm font-bold text-slate-800">Nenhum produto encontrado neste filtro</h3>
               <p className="text-xs text-slate-400 max-w-sm mx-auto">
                 Não há itens que atendam aos critérios selecionados. Altere os filtros ou realize novas contagens físicas.
@@ -702,7 +702,7 @@ export default function StockReliabilityPage() {
         {reconcilingItem && (
           <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
             <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-              <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+              <div className="px-4 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
                     <Check className="w-5 h-5" />
@@ -720,7 +720,7 @@ export default function StockReliabilityPage() {
                 </button>
               </div>
 
-              <div className="p-6 space-y-4">
+              <div className="p-4 space-y-4">
                 <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
                   <div className="font-bold text-slate-900 text-sm">{reconcilingItem.nome}</div>
                   <div className="text-xs text-slate-500 font-mono mt-0.5">
@@ -788,7 +788,7 @@ export default function StockReliabilityPage() {
                 </div>
               </div>
 
-              <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2.5">
+              <div className="px-4 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2.5">
                 <button
                   onClick={() => setReconcilingItem(null)}
                   disabled={submittingReconcile}

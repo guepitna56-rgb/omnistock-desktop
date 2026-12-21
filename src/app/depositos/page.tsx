@@ -207,12 +207,12 @@ export default function DepositosPage() {
 
   return (
     <AppLayout requiredPermission="WAREHOUSE_VIEW">
-      <div className="space-y-6">
+      <div className="space-y-3.5">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-              <Warehouse className="w-7 h-7 text-blue-600" />
+            <h1 className="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
+              <Warehouse className="w-5 h-5 text-blue-600" />
               Depósitos & Galpões
             </h1>
             <p className="text-sm text-slate-500 mt-1">
@@ -291,8 +291,8 @@ export default function DepositosPage() {
             </div>
           ) : warehouses.length === 0 ? (
             <div className="p-12 text-center max-w-md mx-auto">
-              <div className="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4 text-blue-600">
-                <Warehouse className="w-6 h-6" />
+              <div className="w-9 h-9 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4 text-blue-600">
+                <Warehouse className="w-5 h-5" />
               </div>
               <h3 className="text-base font-semibold text-slate-900">Nenhum depósito cadastrado</h3>
               <p className="text-sm text-slate-500 mt-1 mb-6">
@@ -324,18 +324,18 @@ export default function DepositosPage() {
               <table className="w-full text-left text-sm text-slate-600 border-collapse">
                 <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase font-semibold text-slate-500 tracking-wider">
                   <tr>
-                    <th className="px-6 py-3">Depósito</th>
-                    <th className="px-6 py-3">Código</th>
-                    <th className="px-6 py-3">Responsável</th>
-                    <th className="px-6 py-3 text-center">Locais Físicos</th>
-                    <th className="px-6 py-3 text-center">Status</th>
-                    <th className="px-6 py-3 text-right">Ações</th>
+                    <th className="px-4 py-3">Depósito</th>
+                    <th className="px-4 py-3">Código</th>
+                    <th className="px-4 py-3">Responsável</th>
+                    <th className="px-4 py-3 text-center">Locais Físicos</th>
+                    <th className="px-4 py-3 text-center">Status</th>
+                    <th className="px-4 py-3 text-right">Ações</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {filtered.map((wh) => (
                     <tr key={wh.id} className="hover:bg-slate-50/75 transition-colors">
-                      <td className="px-6 py-4">
+                      <td className="px-4 py-4">
                         <div className="font-semibold text-slate-900 flex items-center gap-2">
                           <Warehouse className="w-4 h-4 text-blue-600 shrink-0" />
                           {wh.nome}
@@ -347,15 +347,15 @@ export default function DepositosPage() {
                           </div>
                         )}
                       </td>
-                      <td className="px-6 py-4">
+                      <td className="px-4 py-4">
                         <span className="font-mono text-xs font-semibold px-2.5 py-0.5 rounded bg-slate-100 text-slate-800 border border-slate-200">
                           {wh.codigo}
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-slate-600 text-xs">
+                      <td className="px-4 py-4 text-slate-600 text-xs">
                         {wh.responsavel || <span className="text-slate-300 italic">Não informado</span>}
                       </td>
-                      <td className="px-6 py-4 text-center">
+                      <td className="px-4 py-4 text-center">
                         <Link
                           href={`/depositos/${wh.id}/localizacoes`}
                           className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors border border-blue-200"
@@ -365,7 +365,7 @@ export default function DepositosPage() {
                           <ArrowRight className="w-3 h-3 text-blue-400" />
                         </Link>
                       </td>
-                      <td className="px-6 py-4 text-center">
+                      <td className="px-4 py-4 text-center">
                         <span
                           className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${
                             wh.status === 'ATIVO'
@@ -376,7 +376,7 @@ export default function DepositosPage() {
                           {wh.status === 'ATIVO' ? 'Ativo' : 'Inativo'}
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-right">
+                      <td className="px-4 py-4 text-right">
                         <div className="flex items-center justify-end gap-1.5">
                           <Link
                             href={`/depositos/${wh.id}/localizacoes`}
@@ -433,7 +433,7 @@ export default function DepositosPage() {
         {isModalOpen && (
           <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
             <div className="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-              <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+              <div className="px-4 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
                 <h3 className="font-semibold text-slate-900">
                   {editingWarehouse ? 'Editar Depósito' : 'Novo Depósito / Armazém'}
                 </h3>
@@ -445,7 +445,7 @@ export default function DepositosPage() {
                 </button>
               </div>
 
-              <form onSubmit={handleSave} className="p-6 space-y-4">
+              <form onSubmit={handleSave} className="p-4 space-y-4">
                 {modalError && (
                   <div className="p-3 rounded-lg bg-rose-50 text-rose-800 border border-rose-200 text-sm flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />

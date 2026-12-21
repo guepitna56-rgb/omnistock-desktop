@@ -157,12 +157,12 @@ function PickingQueueContent() {
 
   return (
     <AppLayout requiredPermission="PICKING_VIEW">
-      <div className="space-y-6">
+      <div className="space-y-3.5">
         {/* Cabeçalho */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-              <ListChecks className="w-7 h-7 text-[#FF5F15]" />
+            <h1 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <ListChecks className="w-5 h-5 text-[#FF5F15]" />
               Fila de Separação de Pedidos (Picking)
             </h1>
             <p className="text-slate-500 text-sm mt-1">
@@ -232,7 +232,7 @@ function PickingQueueContent() {
             </div>
           ) : tasks.length === 0 ? (
             <div className="p-12 text-center text-slate-500">
-              <Package className="w-12 h-12 text-slate-400 mx-auto mb-3" />
+              <Package className="w-9 h-9 text-slate-400 mx-auto mb-3" />
               <p className="text-base font-semibold text-slate-800">Nenhum pedido na fila de separação</p>
               <p className="text-sm text-slate-500 mt-1">
                 Quando novos pedidos de venda forem aprovados no comercial, eles surgirão automaticamente aqui.
@@ -349,7 +349,7 @@ export default function PickingQueuePage() {
   return (
     <Suspense fallback={
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
-        <div className="w-10 h-10 border-4 border-[#FF5F15] border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-[#FF5F15] border-t-transparent rounded-full animate-spin" />
       </div>
     }>
       <PickingQueueContent />

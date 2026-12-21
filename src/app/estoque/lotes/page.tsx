@@ -162,7 +162,7 @@ export default function LotesPage() {
 
   return (
     <AppLayout requiredModule="estoque" requiredPermission="STOCK_VIEW">
-      <div className="space-y-6">
+      <div className="space-y-3.5">
         {/* Cabeçalho */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
@@ -170,7 +170,7 @@ export default function LotesPage() {
               <Calendar className="w-4 h-4 text-blue-600" />
               <span>Gestão de Validades & Rastreabilidade</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+            <h1 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
               Lotes de Estoque & Radar FEFO
             </h1>
             <p className="text-sm text-slate-500 mt-1">
@@ -196,7 +196,7 @@ export default function LotesPage() {
               <span className="text-xs font-semibold text-rose-600">Vencidos</span>
               <ShieldAlert className="w-4 h-4 text-rose-600" />
             </div>
-            <div className="text-2xl font-bold text-rose-700 mt-2">
+            <div className="text-lg font-bold text-rose-700 mt-2">
               {radar?.vencidos?.length || 0}
             </div>
             <p className="text-[11px] text-slate-500 mt-1">Ação imediata de isolamento</p>
@@ -207,7 +207,7 @@ export default function LotesPage() {
               <span className="text-xs font-semibold text-amber-700">Vence em até 30 dias</span>
               <Clock className="w-4 h-4 text-amber-600" />
             </div>
-            <div className="text-2xl font-bold text-amber-800 mt-2">
+            <div className="text-lg font-bold text-amber-800 mt-2">
               {radar?.vencendo_30d?.length || 0}
             </div>
             <p className="text-[11px] text-slate-500 mt-1">Priorizar no picking / FEFO</p>
@@ -218,7 +218,7 @@ export default function LotesPage() {
               <span className="text-xs font-semibold text-yellow-700">Vence em 31 a 60 dias</span>
               <AlertTriangle className="w-4 h-4 text-yellow-600" />
             </div>
-            <div className="text-2xl font-bold text-slate-900 mt-2">
+            <div className="text-lg font-bold text-slate-900 mt-2">
               {radar?.vencendo_60d?.length || 0}
             </div>
             <p className="text-[11px] text-slate-500 mt-1">Alerta prévio de giro</p>
@@ -229,7 +229,7 @@ export default function LotesPage() {
               <span className="text-xs font-semibold text-emerald-700">Lotes Seguros (&gt;60d)</span>
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             </div>
-            <div className="text-2xl font-bold text-slate-900 mt-2">
+            <div className="text-lg font-bold text-slate-900 mt-2">
               {radar?.seguros?.length || 0}
             </div>
             <p className="text-[11px] text-slate-500 mt-1">Validade confortável</p>
@@ -240,7 +240,7 @@ export default function LotesPage() {
               <span className="text-xs font-semibold text-slate-500">Capital em Risco</span>
               <DollarSign className="w-4 h-4 text-rose-600" />
             </div>
-            <div className="text-2xl font-bold text-rose-600 mt-2 font-mono">
+            <div className="text-lg font-bold text-rose-600 mt-2 font-mono">
               R$ {(radar?.valor_em_risco_vencimento || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
             </div>
             <p className="text-[11px] text-slate-500 mt-1">Custo dos lotes &le;30d</p>
@@ -295,7 +295,7 @@ export default function LotesPage() {
                 {loading ? (
                   <tr>
                     <td colSpan={7} className="px-5 py-12 text-center text-slate-400">
-                      <RefreshCw className="w-6 h-6 animate-spin mx-auto text-blue-600 mb-2" />
+                      <RefreshCw className="w-5 h-5 animate-spin mx-auto text-blue-600 mb-2" />
                       <span>Carregando lotes...</span>
                     </td>
                   </tr>
@@ -400,7 +400,7 @@ export default function LotesPage() {
         {/* Modal Novo Lote */}
         {modalOpen && (
           <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-lg p-6 space-y-4 shadow-xl animate-in fade-in duration-150">
+            <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-lg p-4 space-y-4 shadow-xl animate-in fade-in duration-150">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold">

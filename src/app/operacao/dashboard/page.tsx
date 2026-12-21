@@ -62,12 +62,12 @@ function WarehouseDashboardContent() {
 
   return (
     <AppLayout requiredPermission="OPERATION_HISTORY_VIEW">
-      <div className="space-y-6 pb-12">
+      <div className="space-y-3.5 pb-5">
         {/* Topbar */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-slate-200">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-              <Activity className="w-7 h-7 text-blue-600" />
+            <h1 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <Activity className="w-5 h-5 text-blue-600" />
               Painel Operacional de Armazém & Expedição (WMS)
             </h1>
             <p className="text-slate-500 text-xs mt-1">
@@ -88,7 +88,7 @@ function WarehouseDashboardContent() {
             Calculando métricas operacionais reais de armazém...
           </div>
         ) : (
-          <div className="space-y-6">
+          <div className="space-y-3.5">
             {/* Alerta de Divergências */}
             {metrics.totalDivergenciasAbertas > 0 && (
               <div className="bg-rose-50 border border-rose-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
@@ -113,9 +113,9 @@ function WarehouseDashboardContent() {
             )}
 
             {/* Grid dos 3 Pilares Operacionais */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
               {/* Pilar 1: Separação (Picking) */}
-              <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs flex flex-col justify-between">
+              <div className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-xs flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                     <div className="flex items-center gap-2">
@@ -158,7 +158,7 @@ function WarehouseDashboardContent() {
               </div>
 
               {/* Pilar 2: Conferência (Checking) */}
-              <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs flex flex-col justify-between">
+              <div className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-xs flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                     <div className="flex items-center gap-2">
@@ -201,7 +201,7 @@ function WarehouseDashboardContent() {
               </div>
 
               {/* Pilar 3: Expedição (Shipping) */}
-              <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs flex flex-col justify-between">
+              <div className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-xs flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                     <div className="flex items-center gap-2">
@@ -245,7 +245,7 @@ function WarehouseDashboardContent() {
             </div>
 
             {/* Ciclo Completo da Operação */}
-            <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
+            <div className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-xs">
               <h2 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-4 flex items-center gap-2">
                 <BarChart3 className="w-4 h-4 text-blue-600" />
                 Ciclo do Pedido de Venda no Armazém da Distribuidora
