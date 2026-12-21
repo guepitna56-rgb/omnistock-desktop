@@ -220,6 +220,7 @@ function createWindow(url) {
     minWidth: 1024,
     minHeight: 700,
     title: 'OmniStock Desktop — Gestão de Estoque e Armazém',
+    icon: path.join(__dirname, 'icon.ico'),
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),

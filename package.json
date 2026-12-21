@@ -1,6 +1,6 @@
 {
   "name": "omnistock-desktop",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "OmniStock Desktop — Gestão de Estoque e Armazém para Distribuidoras",
   "private": true,
   "main": "electron/main.cjs",
@@ -40,6 +40,7 @@
   "build": {
     "appId": "com.omnistock.desktop",
     "productName": "OmniStock Desktop",
+    "afterPack": "electron/after-pack.cjs",
     "directories": {
       "output": "release"
     },
@@ -58,6 +59,7 @@
       }
     ],
     "win": {
+      "icon": "electron/icon.ico",
       "signAndEditExecutable": false,
       "target": [
         "nsis",
@@ -77,7 +79,10 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "OmniStock Desktop"
+      "shortcutName": "OmniStock Desktop",
+      "installerIcon": "electron/icon.ico",
+      "uninstallerIcon": "electron/icon.ico",
+      "installerHeaderIcon": "electron/icon.ico"
     }
   }
 }

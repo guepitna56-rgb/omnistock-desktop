@@ -19,7 +19,7 @@ interface UpdateStatus {
 }
 
 export function SystemUpdatesCard() {
-  const [currentVersion, setCurrentVersion] = useState('1.0.2');
+  const [currentVersion, setCurrentVersion] = useState('1.0.3');
   const [githubRepo, setGithubRepo] = useState('guepitna56-rgb/omnistock-desktop');
   const [isDesktop, setIsDesktop] = useState(false);
   const [status, setStatus] = useState<UpdateStatus>({ status: 'idle' });
